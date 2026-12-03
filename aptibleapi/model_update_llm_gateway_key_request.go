@@ -24,6 +24,8 @@ type UpdateLlmGatewayKeyRequest struct {
 	Handle *string `json:"handle,omitempty"`
 	// New spend limit in USD for this key, or null to remove it. Must not exceed the organization's spend_limit.
 	SpendLimit NullableFloat32 `json:"spend_limit,omitempty"`
+	// Whether the organization's Account Owners are CC'd on this key's spend alerts.
+	NotifyAccountOwners *bool `json:"notify_account_owners,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -120,6 +122,38 @@ func (o *UpdateLlmGatewayKeyRequest) UnsetSpendLimit() {
 	o.SpendLimit.Unset()
 }
 
+// GetNotifyAccountOwners returns the NotifyAccountOwners field value if set, zero value otherwise.
+func (o *UpdateLlmGatewayKeyRequest) GetNotifyAccountOwners() bool {
+	if o == nil || IsNil(o.NotifyAccountOwners) {
+		var ret bool
+		return ret
+	}
+	return *o.NotifyAccountOwners
+}
+
+// GetNotifyAccountOwnersOk returns a tuple with the NotifyAccountOwners field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateLlmGatewayKeyRequest) GetNotifyAccountOwnersOk() (*bool, bool) {
+	if o == nil || IsNil(o.NotifyAccountOwners) {
+		return nil, false
+	}
+	return o.NotifyAccountOwners, true
+}
+
+// HasNotifyAccountOwners returns a boolean if a field has been set.
+func (o *UpdateLlmGatewayKeyRequest) HasNotifyAccountOwners() bool {
+	if o != nil && !IsNil(o.NotifyAccountOwners) {
+		return true
+	}
+
+	return false
+}
+
+// SetNotifyAccountOwners gets a reference to the given bool and assigns it to the NotifyAccountOwners field.
+func (o *UpdateLlmGatewayKeyRequest) SetNotifyAccountOwners(v bool) {
+	o.NotifyAccountOwners = &v
+}
+
 func (o UpdateLlmGatewayKeyRequest) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -135,6 +169,9 @@ func (o UpdateLlmGatewayKeyRequest) ToMap() (map[string]interface{}, error) {
 	}
 	if o.SpendLimit.IsSet() {
 		toSerialize["spend_limit"] = o.SpendLimit.Get()
+	}
+	if !IsNil(o.NotifyAccountOwners) {
+		toSerialize["notify_account_owners"] = o.NotifyAccountOwners
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -160,6 +197,7 @@ func (o *UpdateLlmGatewayKeyRequest) UnmarshalJSON(data []byte) (err error) {
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "handle")
 		delete(additionalProperties, "spend_limit")
+		delete(additionalProperties, "notify_account_owners")
 		o.AdditionalProperties = additionalProperties
 	}
 

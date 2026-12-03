@@ -20,11 +20,13 @@ var _ MappedNullable = &VhostLinks{}
 
 // VhostLinks struct for VhostLinks
 type VhostLinks struct {
+	WafConfigs *ListAccountsForStack200ResponseLinksStack `json:"waf_configs,omitempty"`
 	Service *ListAccountsForStack200ResponseLinksStack `json:"service,omitempty"`
 	Certificate *ListAccountsForStack200ResponseLinksStack `json:"certificate,omitempty"`
 	Operations *ListAccountsForStack200ResponseLinksStack `json:"operations,omitempty"`
 	Settings *ListAccountsForStack200ResponseLinksStack `json:"settings,omitempty"`
 	CurrentSetting *ListAccountsForStack200ResponseLinksStack `json:"current_setting,omitempty"`
+	WafConfig *ListAccountsForStack200ResponseLinksStack `json:"waf_config,omitempty"`
 	Self *ListAccountsForStack200ResponseLinksStack `json:"self,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
@@ -46,6 +48,38 @@ func NewVhostLinks() *VhostLinks {
 func NewVhostLinksWithDefaults() *VhostLinks {
 	this := VhostLinks{}
 	return &this
+}
+
+// GetWafConfigs returns the WafConfigs field value if set, zero value otherwise.
+func (o *VhostLinks) GetWafConfigs() ListAccountsForStack200ResponseLinksStack {
+	if o == nil || IsNil(o.WafConfigs) {
+		var ret ListAccountsForStack200ResponseLinksStack
+		return ret
+	}
+	return *o.WafConfigs
+}
+
+// GetWafConfigsOk returns a tuple with the WafConfigs field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *VhostLinks) GetWafConfigsOk() (*ListAccountsForStack200ResponseLinksStack, bool) {
+	if o == nil || IsNil(o.WafConfigs) {
+		return nil, false
+	}
+	return o.WafConfigs, true
+}
+
+// HasWafConfigs returns a boolean if a field has been set.
+func (o *VhostLinks) HasWafConfigs() bool {
+	if o != nil && !IsNil(o.WafConfigs) {
+		return true
+	}
+
+	return false
+}
+
+// SetWafConfigs gets a reference to the given ListAccountsForStack200ResponseLinksStack and assigns it to the WafConfigs field.
+func (o *VhostLinks) SetWafConfigs(v ListAccountsForStack200ResponseLinksStack) {
+	o.WafConfigs = &v
 }
 
 // GetService returns the Service field value if set, zero value otherwise.
@@ -208,6 +242,38 @@ func (o *VhostLinks) SetCurrentSetting(v ListAccountsForStack200ResponseLinksSta
 	o.CurrentSetting = &v
 }
 
+// GetWafConfig returns the WafConfig field value if set, zero value otherwise.
+func (o *VhostLinks) GetWafConfig() ListAccountsForStack200ResponseLinksStack {
+	if o == nil || IsNil(o.WafConfig) {
+		var ret ListAccountsForStack200ResponseLinksStack
+		return ret
+	}
+	return *o.WafConfig
+}
+
+// GetWafConfigOk returns a tuple with the WafConfig field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *VhostLinks) GetWafConfigOk() (*ListAccountsForStack200ResponseLinksStack, bool) {
+	if o == nil || IsNil(o.WafConfig) {
+		return nil, false
+	}
+	return o.WafConfig, true
+}
+
+// HasWafConfig returns a boolean if a field has been set.
+func (o *VhostLinks) HasWafConfig() bool {
+	if o != nil && !IsNil(o.WafConfig) {
+		return true
+	}
+
+	return false
+}
+
+// SetWafConfig gets a reference to the given ListAccountsForStack200ResponseLinksStack and assigns it to the WafConfig field.
+func (o *VhostLinks) SetWafConfig(v ListAccountsForStack200ResponseLinksStack) {
+	o.WafConfig = &v
+}
+
 // GetSelf returns the Self field value if set, zero value otherwise.
 func (o *VhostLinks) GetSelf() ListAccountsForStack200ResponseLinksStack {
 	if o == nil || IsNil(o.Self) {
@@ -250,6 +316,9 @@ func (o VhostLinks) MarshalJSON() ([]byte, error) {
 
 func (o VhostLinks) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.WafConfigs) {
+		toSerialize["waf_configs"] = o.WafConfigs
+	}
 	if !IsNil(o.Service) {
 		toSerialize["service"] = o.Service
 	}
@@ -264,6 +333,9 @@ func (o VhostLinks) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.CurrentSetting) {
 		toSerialize["current_setting"] = o.CurrentSetting
+	}
+	if !IsNil(o.WafConfig) {
+		toSerialize["waf_config"] = o.WafConfig
 	}
 	if !IsNil(o.Self) {
 		toSerialize["self"] = o.Self
@@ -290,11 +362,13 @@ func (o *VhostLinks) UnmarshalJSON(data []byte) (err error) {
 	additionalProperties := make(map[string]interface{})
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "waf_configs")
 		delete(additionalProperties, "service")
 		delete(additionalProperties, "certificate")
 		delete(additionalProperties, "operations")
 		delete(additionalProperties, "settings")
 		delete(additionalProperties, "current_setting")
+		delete(additionalProperties, "waf_config")
 		delete(additionalProperties, "self")
 		o.AdditionalProperties = additionalProperties
 	}

@@ -4,11 +4,13 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**WafConfigs** | Pointer to [**ListAccountsForStack200ResponseLinksStack**](ListAccountsForStack200ResponseLinksStack.md) |  | [optional] 
 **Service** | Pointer to [**ListAccountsForStack200ResponseLinksStack**](ListAccountsForStack200ResponseLinksStack.md) |  | [optional] 
 **Certificate** | Pointer to [**ListAccountsForStack200ResponseLinksStack**](ListAccountsForStack200ResponseLinksStack.md) |  | [optional] 
 **Operations** | Pointer to [**ListAccountsForStack200ResponseLinksStack**](ListAccountsForStack200ResponseLinksStack.md) |  | [optional] 
 **Settings** | Pointer to [**ListAccountsForStack200ResponseLinksStack**](ListAccountsForStack200ResponseLinksStack.md) |  | [optional] 
 **CurrentSetting** | Pointer to [**ListAccountsForStack200ResponseLinksStack**](ListAccountsForStack200ResponseLinksStack.md) |  | [optional] 
+**WafConfig** | Pointer to [**ListAccountsForStack200ResponseLinksStack**](ListAccountsForStack200ResponseLinksStack.md) |  | [optional] 
 **Self** | Pointer to [**ListAccountsForStack200ResponseLinksStack**](ListAccountsForStack200ResponseLinksStack.md) |  | [optional] 
 
 ## Methods
@@ -29,6 +31,31 @@ will change when the set of required properties is changed
 NewVhostLinksWithDefaults instantiates a new VhostLinks object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
+
+### GetWafConfigs
+
+`func (o *VhostLinks) GetWafConfigs() ListAccountsForStack200ResponseLinksStack`
+
+GetWafConfigs returns the WafConfigs field if non-nil, zero value otherwise.
+
+### GetWafConfigsOk
+
+`func (o *VhostLinks) GetWafConfigsOk() (*ListAccountsForStack200ResponseLinksStack, bool)`
+
+GetWafConfigsOk returns a tuple with the WafConfigs field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetWafConfigs
+
+`func (o *VhostLinks) SetWafConfigs(v ListAccountsForStack200ResponseLinksStack)`
+
+SetWafConfigs sets WafConfigs field to given value.
+
+### HasWafConfigs
+
+`func (o *VhostLinks) HasWafConfigs() bool`
+
+HasWafConfigs returns a boolean if a field has been set.
 
 ### GetService
 
@@ -154,6 +181,31 @@ SetCurrentSetting sets CurrentSetting field to given value.
 `func (o *VhostLinks) HasCurrentSetting() bool`
 
 HasCurrentSetting returns a boolean if a field has been set.
+
+### GetWafConfig
+
+`func (o *VhostLinks) GetWafConfig() ListAccountsForStack200ResponseLinksStack`
+
+GetWafConfig returns the WafConfig field if non-nil, zero value otherwise.
+
+### GetWafConfigOk
+
+`func (o *VhostLinks) GetWafConfigOk() (*ListAccountsForStack200ResponseLinksStack, bool)`
+
+GetWafConfigOk returns a tuple with the WafConfig field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetWafConfig
+
+`func (o *VhostLinks) SetWafConfig(v ListAccountsForStack200ResponseLinksStack)`
+
+SetWafConfig sets WafConfig field to given value.
+
+### HasWafConfig
+
+`func (o *VhostLinks) HasWafConfig() bool`
+
+HasWafConfig returns a boolean if a field has been set.
 
 ### GetSelf
 

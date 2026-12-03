@@ -106,6 +106,11 @@ Class | Method | HTTP request | Description
 *BackupsAPI* | [**ListBackupsForAccount**](docs/BackupsAPI.md#listbackupsforaccount) | **Get** /accounts/{account_id}/backups | list backups
 *BackupsAPI* | [**ListBackupsForDatabase**](docs/BackupsAPI.md#listbackupsfordatabase) | **Get** /databases/{database_id}/backups | list backups
 *BackupsAPI* | [**ListCopiesForBackup**](docs/BackupsAPI.md#listcopiesforbackup) | **Get** /backups/{backup_id}/copies | list backups
+*CARTRequestsAPI* | [**CancelCARTRequest**](docs/CARTRequestsAPI.md#cancelcartrequest) | **Post** /cart_requests/{id}/cancel | cancel a cart_request
+*CARTRequestsAPI* | [**CreateCARTRequest**](docs/CARTRequestsAPI.md#createcartrequest) | **Post** /organizations/{organization_id}/cart_requests | create cart_request
+*CARTRequestsAPI* | [**CreateCARTRequestDownload**](docs/CARTRequestsAPI.md#createcartrequestdownload) | **Post** /cart_requests/{id}/downloads | download a cart_request report
+*CARTRequestsAPI* | [**GetCARTRequest**](docs/CARTRequestsAPI.md#getcartrequest) | **Get** /cart_requests/{id} | show cart_request
+*CARTRequestsAPI* | [**ListCARTRequests**](docs/CARTRequestsAPI.md#listcartrequests) | **Get** /organizations/{organization_id}/cart_requests | list cart_requests
 *CertificatesAPI* | [**CreateCertificate**](docs/CertificatesAPI.md#createcertificate) | **Post** /accounts/{account_id}/certificates | create certificate
 *CertificatesAPI* | [**DeleteCertificate**](docs/CertificatesAPI.md#deletecertificate) | **Delete** /certificates/{id} | delete certificate
 *CertificatesAPI* | [**GetCertificate**](docs/CertificatesAPI.md#getcertificate) | **Get** /certificates/{id} | show certificate
@@ -173,6 +178,7 @@ Class | Method | HTTP request | Description
 *LlmGatewayKeysAPI* | [**ListLlmGatewayKeys**](docs/LlmGatewayKeysAPI.md#listllmgatewaykeys) | **Get** /llm_gateway_keys | list llm_gateway_keys
 *LlmGatewayKeysAPI* | [**RevokeLlmGatewayKey**](docs/LlmGatewayKeysAPI.md#revokellmgatewaykey) | **Delete** /llm_gateway_keys/{id} | revoke llm_gateway_key
 *LlmGatewayKeysAPI* | [**UpdateLlmGatewayKey**](docs/LlmGatewayKeysAPI.md#updatellmgatewaykey) | **Patch** /llm_gateway_keys/{id} | update llm_gateway_key
+*LlmGatewayKeysAPI* | [**UpdateLlmGatewayKeyOwners**](docs/LlmGatewayKeysAPI.md#updatellmgatewaykeyowners) | **Put** /llm_gateway_keys/{id}/owners | update llm_gateway_key owners
 *LlmKeysAPI* | [**GetLlmKey**](docs/LlmKeysAPI.md#getllmkey) | **Get** /llm_keys/{id} | show llm_key
 *LlmKeysAPI* | [**GetLlmKeyRequests**](docs/LlmKeysAPI.md#getllmkeyrequests) | **Get** /llm_keys/{id}/requests | list llm key requests
 *LlmKeysAPI* | [**GetLlmKeyUsage**](docs/LlmKeysAPI.md#getllmkeyusage) | **Get** /llm_keys/{id}/usage | get llm key usage
@@ -248,6 +254,7 @@ Class | Method | HTTP request | Description
 *ReleasesAPI* | [**GetRelease**](docs/ReleasesAPI.md#getrelease) | **Get** /releases/{id} | show release
 *ReleasesAPI* | [**ListReleasesForService**](docs/ReleasesAPI.md#listreleasesforservice) | **Get** /services/{service_id}/releases | list releases
 *RootAPI* | [**GetRoot**](docs/RootAPI.md#getroot) | **Get** / | show home
+*ServiceSizingPoliciesAPI* | [**BatchUpdateServiceSizingPolicies**](docs/ServiceSizingPoliciesAPI.md#batchupdateservicesizingpolicies) | **Put** /services/{service_id}/service_sizing_policies/batch | batch update service_sizing_policies
 *ServiceSizingPoliciesAPI* | [**CreateServiceSizingPolicy**](docs/ServiceSizingPoliciesAPI.md#createservicesizingpolicy) | **Post** /services/{service_id}/service_sizing_policies | create service_sizing_policy
 *ServiceSizingPoliciesAPI* | [**DeleteServiceSizingPolicy**](docs/ServiceSizingPoliciesAPI.md#deleteservicesizingpolicy) | **Delete** /services/{service_id}/service_sizing_policy | delete service_sizing_policy
 *ServiceSizingPoliciesAPI* | [**GetServiceSizingPolicy**](docs/ServiceSizingPoliciesAPI.md#getservicesizingpolicy) | **Get** /service_sizing_policies/{id} | show service_sizing_policy
@@ -275,6 +282,7 @@ Class | Method | HTTP request | Description
 *SshPortalConnectionsAPI* | [**CreateSshPortalConnection**](docs/SshPortalConnectionsAPI.md#createsshportalconnection) | **Post** /operations/{operation_id}/ssh_portal_connections | create ssh_portal_connection
 *SshPortalConnectionsAPI* | [**GetSshPortalConnection**](docs/SshPortalConnectionsAPI.md#getsshportalconnection) | **Get** /ssh_portal_connections/{id} | show ssh_portal_connection
 *SshPortalConnectionsAPI* | [**ListSshPortalConnectionsForOperation**](docs/SshPortalConnectionsAPI.md#listsshportalconnectionsforoperation) | **Get** /operations/{operation_id}/ssh_portal_connections | list ssh_portal_connections
+*SslProtocolsAPI* | [**ListSslProtocols**](docs/SslProtocolsAPI.md#listsslprotocols) | **Get** /ssl_protocols | list ssl_protocols
 *StacksAPI* | [**GetStack**](docs/StacksAPI.md#getstack) | **Get** /stacks/{id} | show stack
 *StacksAPI* | [**ListStacks**](docs/StacksAPI.md#liststacks) | **Get** /stacks | list stacks
 *VhostsAPI* | [**CreateVhost**](docs/VhostsAPI.md#createvhost) | **Post** /services/{service_id}/vhosts | create vhost
@@ -307,6 +315,14 @@ Class | Method | HTTP request | Description
  - [BackupLinks](docs/BackupLinks.md)
  - [BackupRetentionPolicy](docs/BackupRetentionPolicy.md)
  - [BackupRetentionPolicyLinks](docs/BackupRetentionPolicyLinks.md)
+ - [BatchUpdateServiceSizingPolicies200Response](docs/BatchUpdateServiceSizingPolicies200Response.md)
+ - [BatchUpdateServiceSizingPoliciesRequest](docs/BatchUpdateServiceSizingPoliciesRequest.md)
+ - [BatchUpdateServiceSizingPoliciesRequestDefaultServicePolicy](docs/BatchUpdateServiceSizingPoliciesRequestDefaultServicePolicy.md)
+ - [BatchUpdateServiceSizingPoliciesRequestScheduledServicePoliciesInner](docs/BatchUpdateServiceSizingPoliciesRequestScheduledServicePoliciesInner.md)
+ - [BatchUpdateServiceSizingPoliciesRequestScheduledServicePoliciesInnerSchedulesInner](docs/BatchUpdateServiceSizingPoliciesRequestScheduledServicePoliciesInnerSchedulesInner.md)
+ - [CartRequest](docs/CartRequest.md)
+ - [CartRequestLinks](docs/CartRequestLinks.md)
+ - [CartRequestLinksDownloads](docs/CartRequestLinksDownloads.md)
  - [Certificate](docs/Certificate.md)
  - [CertificateLinks](docs/CertificateLinks.md)
  - [CodeScanResult](docs/CodeScanResult.md)
@@ -318,6 +334,8 @@ Class | Method | HTTP request | Description
  - [CreateAccountRequest](docs/CreateAccountRequest.md)
  - [CreateAppRequest](docs/CreateAppRequest.md)
  - [CreateBackupRetentionPolicyRequest](docs/CreateBackupRetentionPolicyRequest.md)
+ - [CreateCARTRequestDownload200Response](docs/CreateCARTRequestDownload200Response.md)
+ - [CreateCARTRequestRequest](docs/CreateCARTRequestRequest.md)
  - [CreateCertificateRequest](docs/CreateCertificateRequest.md)
  - [CreateClaimForTypeRequest](docs/CreateClaimForTypeRequest.md)
  - [CreateClaimRequest](docs/CreateClaimRequest.md)
@@ -331,6 +349,7 @@ Class | Method | HTTP request | Description
  - [CreateMetricDrainRequest](docs/CreateMetricDrainRequest.md)
  - [CreateMetricDrainRequestDrainConfiguration](docs/CreateMetricDrainRequestDrainConfiguration.md)
  - [CreateOperationRequest](docs/CreateOperationRequest.md)
+ - [CreateOperationRequest1](docs/CreateOperationRequest1.md)
  - [CreatePermissionRequest](docs/CreatePermissionRequest.md)
  - [CreateSettingForAppRequest](docs/CreateSettingForAppRequest.md)
  - [CreateSshPortalConnectionRequest](docs/CreateSshPortalConnectionRequest.md)
@@ -387,6 +406,8 @@ Class | Method | HTTP request | Description
  - [ListBackups200Response](docs/ListBackups200Response.md)
  - [ListBackups200ResponseEmbedded](docs/ListBackups200ResponseEmbedded.md)
  - [ListBackups200ResponseLinks](docs/ListBackups200ResponseLinks.md)
+ - [ListCARTRequests200Response](docs/ListCARTRequests200Response.md)
+ - [ListCARTRequests200ResponseEmbedded](docs/ListCARTRequests200ResponseEmbedded.md)
  - [ListCertificatesForAccount200Response](docs/ListCertificatesForAccount200Response.md)
  - [ListCertificatesForAccount200ResponseEmbedded](docs/ListCertificatesForAccount200ResponseEmbedded.md)
  - [ListCodeScanResultsForApp200Response](docs/ListCodeScanResultsForApp200Response.md)
@@ -464,6 +485,9 @@ Class | Method | HTTP request | Description
  - [ListSources200ResponseEmbedded](docs/ListSources200ResponseEmbedded.md)
  - [ListSshPortalConnectionsForOperation200Response](docs/ListSshPortalConnectionsForOperation200Response.md)
  - [ListSshPortalConnectionsForOperation200ResponseEmbedded](docs/ListSshPortalConnectionsForOperation200ResponseEmbedded.md)
+ - [ListSslProtocols200Response](docs/ListSslProtocols200Response.md)
+ - [ListSslProtocols200ResponseEmbedded](docs/ListSslProtocols200ResponseEmbedded.md)
+ - [ListSslProtocols200ResponseLinks](docs/ListSslProtocols200ResponseLinks.md)
  - [ListStacks200Response](docs/ListStacks200Response.md)
  - [ListStacks200ResponseEmbedded](docs/ListStacks200ResponseEmbedded.md)
  - [ListVhostsForAccount200Response](docs/ListVhostsForAccount200Response.md)
@@ -474,9 +498,10 @@ Class | Method | HTTP request | Description
  - [ListVpnTunnelsForStack200Response](docs/ListVpnTunnelsForStack200Response.md)
  - [ListVpnTunnelsForStack200ResponseEmbedded](docs/ListVpnTunnelsForStack200ResponseEmbedded.md)
  - [LlmGatewayConfiguration](docs/LlmGatewayConfiguration.md)
- - [LlmGatewayConfigurationLinks](docs/LlmGatewayConfigurationLinks.md)
  - [LlmGatewayKey](docs/LlmGatewayKey.md)
+ - [LlmGatewayKeyEmbedded](docs/LlmGatewayKeyEmbedded.md)
  - [LlmGatewayKeyLinks](docs/LlmGatewayKeyLinks.md)
+ - [LlmGatewayKeyOwner](docs/LlmGatewayKeyOwner.md)
  - [LlmKey](docs/LlmKey.md)
  - [LlmKeyCurrentUsage](docs/LlmKeyCurrentUsage.md)
  - [LlmPolicy](docs/LlmPolicy.md)
@@ -505,18 +530,23 @@ Class | Method | HTTP request | Description
  - [Service](docs/Service.md)
  - [ServiceDefinition](docs/ServiceDefinition.md)
  - [ServiceLinks](docs/ServiceLinks.md)
+ - [ServiceLinksServiceSizingPolicy](docs/ServiceLinksServiceSizingPolicy.md)
  - [ServiceSizingPolicy](docs/ServiceSizingPolicy.md)
+ - [ServiceSizingPolicyEmbedded](docs/ServiceSizingPolicyEmbedded.md)
+ - [ServiceSizingPolicySchedule](docs/ServiceSizingPolicySchedule.md)
  - [Setting](docs/Setting.md)
  - [Source](docs/Source.md)
  - [SourceLinks](docs/SourceLinks.md)
  - [SshPortalConnection](docs/SshPortalConnection.md)
  - [SshPortalConnectionLinks](docs/SshPortalConnectionLinks.md)
+ - [SslProtocol](docs/SslProtocol.md)
  - [Stack](docs/Stack.md)
  - [StackLinks](docs/StackLinks.md)
  - [UpdateAccountRequest](docs/UpdateAccountRequest.md)
  - [UpdateAppRequest](docs/UpdateAppRequest.md)
  - [UpdateDatabaseRequest](docs/UpdateDatabaseRequest.md)
  - [UpdateLlmGatewayConfigurationRequest](docs/UpdateLlmGatewayConfigurationRequest.md)
+ - [UpdateLlmGatewayKeyOwnersRequest](docs/UpdateLlmGatewayKeyOwnersRequest.md)
  - [UpdateLlmGatewayKeyRequest](docs/UpdateLlmGatewayKeyRequest.md)
  - [UpdateLogDrainRequest](docs/UpdateLogDrainRequest.md)
  - [UpdateMaintenanceWindowForAppRequest](docs/UpdateMaintenanceWindowForAppRequest.md)
@@ -529,10 +559,13 @@ Class | Method | HTTP request | Description
  - [VhostAcmeConfigurationChallengesInner](docs/VhostAcmeConfigurationChallengesInner.md)
  - [VhostAcmeConfigurationChallengesInnerFrom](docs/VhostAcmeConfigurationChallengesInnerFrom.md)
  - [VhostAcmeConfigurationChallengesInnerToInner](docs/VhostAcmeConfigurationChallengesInnerToInner.md)
+ - [VhostEmbedded](docs/VhostEmbedded.md)
  - [VhostLinks](docs/VhostLinks.md)
  - [VpcPeer](docs/VpcPeer.md)
  - [VpcPeerLinks](docs/VpcPeerLinks.md)
  - [VpnTunnel](docs/VpnTunnel.md)
+ - [WafConfig](docs/WafConfig.md)
+ - [WafConfigLinks](docs/WafConfigLinks.md)
 
 
 ## Documentation For Authorization

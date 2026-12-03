@@ -29,6 +29,7 @@ type Vhost struct {
 	ApplicationLoadBalancerArn NullableString `json:"application_load_balancer_arn"`
 	NetworkLoadBalancerArn NullableString `json:"network_load_balancer_arn"`
 	SecurityGroupId NullableString `json:"security_group_id"`
+	SecurityGroupIds []string `json:"security_group_ids"`
 	ExternalHost NullableString `json:"external_host"`
 	ExternalHttpPort NullableInt32 `json:"external_http_port"`
 	ExternalHttpsPort NullableInt32 `json:"external_https_port"`
@@ -56,6 +57,7 @@ type Vhost struct {
 	Shared NullableBool `json:"shared"`
 	SharedFingerprint NullableString `json:"shared_fingerprint"`
 	LoadBalancingAlgorithmType NullableString `json:"load_balancing_algorithm_type"`
+	Embedded *VhostEmbedded `json:"_embedded,omitempty"`
 	Links *VhostLinks `json:"_links,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
@@ -66,7 +68,7 @@ type _Vhost Vhost
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewVhost(id int32, metaType string, virtualDomain string, type_ string, elasticLoadBalancerName NullableString, applicationLoadBalancerArn NullableString, networkLoadBalancerArn NullableString, securityGroupId NullableString, externalHost NullableString, externalHttpPort NullableInt32, externalHttpsPort NullableInt32, internalHost NullableString, internalHttpPort NullableInt32, internalHttpsPort NullableInt32, internalHealthPort NullableInt32, dockerName NullableString, createdAt string, updatedAt string, status string, platform string, default_ bool, internal bool, containerExposedPorts []int32, hostMappedPorts []int32, ipWhitelist []string, userDomain NullableString, acme bool, acmeStatus NullableString, acmeDnsChallengeHost NullableString, containerPort NullableInt32, containerPorts []int32, acmeConfiguration NullableVhostAcmeConfiguration, shared NullableBool, sharedFingerprint NullableString, loadBalancingAlgorithmType NullableString) *Vhost {
+func NewVhost(id int32, metaType string, virtualDomain string, type_ string, elasticLoadBalancerName NullableString, applicationLoadBalancerArn NullableString, networkLoadBalancerArn NullableString, securityGroupId NullableString, securityGroupIds []string, externalHost NullableString, externalHttpPort NullableInt32, externalHttpsPort NullableInt32, internalHost NullableString, internalHttpPort NullableInt32, internalHttpsPort NullableInt32, internalHealthPort NullableInt32, dockerName NullableString, createdAt string, updatedAt string, status string, platform string, default_ bool, internal bool, containerExposedPorts []int32, hostMappedPorts []int32, ipWhitelist []string, userDomain NullableString, acme bool, acmeStatus NullableString, acmeDnsChallengeHost NullableString, containerPort NullableInt32, containerPorts []int32, acmeConfiguration NullableVhostAcmeConfiguration, shared NullableBool, sharedFingerprint NullableString, loadBalancingAlgorithmType NullableString) *Vhost {
 	this := Vhost{}
 	this.Id = id
 	this.MetaType = metaType
@@ -76,6 +78,7 @@ func NewVhost(id int32, metaType string, virtualDomain string, type_ string, ela
 	this.ApplicationLoadBalancerArn = applicationLoadBalancerArn
 	this.NetworkLoadBalancerArn = networkLoadBalancerArn
 	this.SecurityGroupId = securityGroupId
+	this.SecurityGroupIds = securityGroupIds
 	this.ExternalHost = externalHost
 	this.ExternalHttpPort = externalHttpPort
 	this.ExternalHttpsPort = externalHttpsPort
@@ -312,6 +315,30 @@ func (o *Vhost) GetSecurityGroupIdOk() (*string, bool) {
 // SetSecurityGroupId sets field value
 func (o *Vhost) SetSecurityGroupId(v string) {
 	o.SecurityGroupId.Set(&v)
+}
+
+// GetSecurityGroupIds returns the SecurityGroupIds field value
+func (o *Vhost) GetSecurityGroupIds() []string {
+	if o == nil {
+		var ret []string
+		return ret
+	}
+
+	return o.SecurityGroupIds
+}
+
+// GetSecurityGroupIdsOk returns a tuple with the SecurityGroupIds field value
+// and a boolean to check if the value has been set.
+func (o *Vhost) GetSecurityGroupIdsOk() ([]string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.SecurityGroupIds, true
+}
+
+// SetSecurityGroupIds sets field value
+func (o *Vhost) SetSecurityGroupIds(v []string) {
+	o.SecurityGroupIds = v
 }
 
 // GetExternalHost returns the ExternalHost field value
@@ -998,6 +1025,38 @@ func (o *Vhost) SetLoadBalancingAlgorithmType(v string) {
 	o.LoadBalancingAlgorithmType.Set(&v)
 }
 
+// GetEmbedded returns the Embedded field value if set, zero value otherwise.
+func (o *Vhost) GetEmbedded() VhostEmbedded {
+	if o == nil || IsNil(o.Embedded) {
+		var ret VhostEmbedded
+		return ret
+	}
+	return *o.Embedded
+}
+
+// GetEmbeddedOk returns a tuple with the Embedded field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Vhost) GetEmbeddedOk() (*VhostEmbedded, bool) {
+	if o == nil || IsNil(o.Embedded) {
+		return nil, false
+	}
+	return o.Embedded, true
+}
+
+// HasEmbedded returns a boolean if a field has been set.
+func (o *Vhost) HasEmbedded() bool {
+	if o != nil && !IsNil(o.Embedded) {
+		return true
+	}
+
+	return false
+}
+
+// SetEmbedded gets a reference to the given VhostEmbedded and assigns it to the Embedded field.
+func (o *Vhost) SetEmbedded(v VhostEmbedded) {
+	o.Embedded = &v
+}
+
 // GetLinks returns the Links field value if set, zero value otherwise.
 func (o *Vhost) GetLinks() VhostLinks {
 	if o == nil || IsNil(o.Links) {
@@ -1048,6 +1107,7 @@ func (o Vhost) ToMap() (map[string]interface{}, error) {
 	toSerialize["application_load_balancer_arn"] = o.ApplicationLoadBalancerArn.Get()
 	toSerialize["network_load_balancer_arn"] = o.NetworkLoadBalancerArn.Get()
 	toSerialize["security_group_id"] = o.SecurityGroupId.Get()
+	toSerialize["security_group_ids"] = o.SecurityGroupIds
 	toSerialize["external_host"] = o.ExternalHost.Get()
 	toSerialize["external_http_port"] = o.ExternalHttpPort.Get()
 	toSerialize["external_https_port"] = o.ExternalHttpsPort.Get()
@@ -1079,6 +1139,9 @@ func (o Vhost) ToMap() (map[string]interface{}, error) {
 	toSerialize["shared"] = o.Shared.Get()
 	toSerialize["shared_fingerprint"] = o.SharedFingerprint.Get()
 	toSerialize["load_balancing_algorithm_type"] = o.LoadBalancingAlgorithmType.Get()
+	if !IsNil(o.Embedded) {
+		toSerialize["_embedded"] = o.Embedded
+	}
 	if !IsNil(o.Links) {
 		toSerialize["_links"] = o.Links
 	}
@@ -1103,6 +1166,7 @@ func (o *Vhost) UnmarshalJSON(data []byte) (err error) {
 		"application_load_balancer_arn",
 		"network_load_balancer_arn",
 		"security_group_id",
+		"security_group_ids",
 		"external_host",
 		"external_http_port",
 		"external_https_port",
@@ -1167,6 +1231,7 @@ func (o *Vhost) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "application_load_balancer_arn")
 		delete(additionalProperties, "network_load_balancer_arn")
 		delete(additionalProperties, "security_group_id")
+		delete(additionalProperties, "security_group_ids")
 		delete(additionalProperties, "external_host")
 		delete(additionalProperties, "external_http_port")
 		delete(additionalProperties, "external_https_port")
@@ -1194,6 +1259,7 @@ func (o *Vhost) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "shared")
 		delete(additionalProperties, "shared_fingerprint")
 		delete(additionalProperties, "load_balancing_algorithm_type")
+		delete(additionalProperties, "_embedded")
 		delete(additionalProperties, "_links")
 		o.AdditionalProperties = additionalProperties
 	}

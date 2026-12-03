@@ -29,6 +29,7 @@ type ServiceLinks struct {
 	Vhosts *ListAccountsForStack200ResponseLinksStack `json:"vhosts,omitempty"`
 	Settings *ListAccountsForStack200ResponseLinksStack `json:"settings,omitempty"`
 	CurrentSetting *ListAccountsForStack200ResponseLinksStack `json:"current_setting,omitempty"`
+	ServiceSizingPolicy *ServiceLinksServiceSizingPolicy `json:"service_sizing_policy,omitempty"`
 	Self *ListAccountsForStack200ResponseLinksStack `json:"self,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
@@ -340,6 +341,38 @@ func (o *ServiceLinks) SetCurrentSetting(v ListAccountsForStack200ResponseLinksS
 	o.CurrentSetting = &v
 }
 
+// GetServiceSizingPolicy returns the ServiceSizingPolicy field value if set, zero value otherwise.
+func (o *ServiceLinks) GetServiceSizingPolicy() ServiceLinksServiceSizingPolicy {
+	if o == nil || IsNil(o.ServiceSizingPolicy) {
+		var ret ServiceLinksServiceSizingPolicy
+		return ret
+	}
+	return *o.ServiceSizingPolicy
+}
+
+// GetServiceSizingPolicyOk returns a tuple with the ServiceSizingPolicy field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ServiceLinks) GetServiceSizingPolicyOk() (*ServiceLinksServiceSizingPolicy, bool) {
+	if o == nil || IsNil(o.ServiceSizingPolicy) {
+		return nil, false
+	}
+	return o.ServiceSizingPolicy, true
+}
+
+// HasServiceSizingPolicy returns a boolean if a field has been set.
+func (o *ServiceLinks) HasServiceSizingPolicy() bool {
+	if o != nil && !IsNil(o.ServiceSizingPolicy) {
+		return true
+	}
+
+	return false
+}
+
+// SetServiceSizingPolicy gets a reference to the given ServiceLinksServiceSizingPolicy and assigns it to the ServiceSizingPolicy field.
+func (o *ServiceLinks) SetServiceSizingPolicy(v ServiceLinksServiceSizingPolicy) {
+	o.ServiceSizingPolicy = &v
+}
+
 // GetSelf returns the Self field value if set, zero value otherwise.
 func (o *ServiceLinks) GetSelf() ListAccountsForStack200ResponseLinksStack {
 	if o == nil || IsNil(o.Self) {
@@ -409,6 +442,9 @@ func (o ServiceLinks) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.CurrentSetting) {
 		toSerialize["current_setting"] = o.CurrentSetting
 	}
+	if !IsNil(o.ServiceSizingPolicy) {
+		toSerialize["service_sizing_policy"] = o.ServiceSizingPolicy
+	}
 	if !IsNil(o.Self) {
 		toSerialize["self"] = o.Self
 	}
@@ -443,6 +479,7 @@ func (o *ServiceLinks) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "vhosts")
 		delete(additionalProperties, "settings")
 		delete(additionalProperties, "current_setting")
+		delete(additionalProperties, "service_sizing_policy")
 		delete(additionalProperties, "self")
 		o.AdditionalProperties = additionalProperties
 	}

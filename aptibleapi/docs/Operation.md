@@ -39,6 +39,8 @@ Name | Type | Description | Notes
 **EnablePitr** | **NullableBool** |  | 
 **Settings** | **map[string]interface{}** |  | 
 **SensitiveSettings** | Pointer to **map[string]interface{}** |  | [optional] 
+**WafStatusRequest** | Pointer to **NullableString** |  | [optional] 
+**WafEnabledRulesets** | Pointer to **[]string** |  | [optional] 
 **Links** | Pointer to [**OperationLinks**](OperationLinks.md) |  | [optional] 
 
 ## Methods
@@ -1000,6 +1002,76 @@ SetSensitiveSettings sets SensitiveSettings field to given value.
 
 HasSensitiveSettings returns a boolean if a field has been set.
 
+### GetWafStatusRequest
+
+`func (o *Operation) GetWafStatusRequest() string`
+
+GetWafStatusRequest returns the WafStatusRequest field if non-nil, zero value otherwise.
+
+### GetWafStatusRequestOk
+
+`func (o *Operation) GetWafStatusRequestOk() (*string, bool)`
+
+GetWafStatusRequestOk returns a tuple with the WafStatusRequest field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetWafStatusRequest
+
+`func (o *Operation) SetWafStatusRequest(v string)`
+
+SetWafStatusRequest sets WafStatusRequest field to given value.
+
+### HasWafStatusRequest
+
+`func (o *Operation) HasWafStatusRequest() bool`
+
+HasWafStatusRequest returns a boolean if a field has been set.
+
+### SetWafStatusRequestNil
+
+`func (o *Operation) SetWafStatusRequestNil(b bool)`
+
+ SetWafStatusRequestNil sets the value for WafStatusRequest to be an explicit nil
+
+### UnsetWafStatusRequest
+`func (o *Operation) UnsetWafStatusRequest()`
+
+UnsetWafStatusRequest ensures that no value is present for WafStatusRequest, not even an explicit nil
+### GetWafEnabledRulesets
+
+`func (o *Operation) GetWafEnabledRulesets() []string`
+
+GetWafEnabledRulesets returns the WafEnabledRulesets field if non-nil, zero value otherwise.
+
+### GetWafEnabledRulesetsOk
+
+`func (o *Operation) GetWafEnabledRulesetsOk() (*[]string, bool)`
+
+GetWafEnabledRulesetsOk returns a tuple with the WafEnabledRulesets field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetWafEnabledRulesets
+
+`func (o *Operation) SetWafEnabledRulesets(v []string)`
+
+SetWafEnabledRulesets sets WafEnabledRulesets field to given value.
+
+### HasWafEnabledRulesets
+
+`func (o *Operation) HasWafEnabledRulesets() bool`
+
+HasWafEnabledRulesets returns a boolean if a field has been set.
+
+### SetWafEnabledRulesetsNil
+
+`func (o *Operation) SetWafEnabledRulesetsNil(b bool)`
+
+ SetWafEnabledRulesetsNil sets the value for WafEnabledRulesets to be an explicit nil
+
+### UnsetWafEnabledRulesets
+`func (o *Operation) UnsetWafEnabledRulesets()`
+
+UnsetWafEnabledRulesets ensures that no value is present for WafEnabledRulesets, not even an explicit nil
 ### GetLinks
 
 `func (o *Operation) GetLinks() OperationLinks`

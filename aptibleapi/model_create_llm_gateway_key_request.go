@@ -27,6 +27,10 @@ type CreateLlmGatewayKeyRequest struct {
 	Note *string `json:"note,omitempty"`
 	// Spend limit in USD for this key. Must not exceed the organization's spend_limit. Omit it, or send null, for a key with no limit of its own.
 	SpendLimit NullableFloat32 `json:"spend_limit,omitempty"`
+	// Whether the organization's Account Owners are CC'd on this key's spend alerts. By default only the key's owners are notified.
+	NotifyAccountOwners *bool `json:"notify_account_owners,omitempty"`
+	// Users to make owners of the key, each of whom must be a member of the organization. The creator is always an owner, whether or not they are listed.
+	OwnerIds []string `json:"owner_ids,omitempty"`
 	// The organization to create the key in. Required unless the caller belongs to exactly one organization, in which case it is inferred from the token.
 	OrganizationId *string `json:"organization_id,omitempty"`
 	AdditionalProperties map[string]interface{}
@@ -41,6 +45,8 @@ type _CreateLlmGatewayKeyRequest CreateLlmGatewayKeyRequest
 func NewCreateLlmGatewayKeyRequest(handle string) *CreateLlmGatewayKeyRequest {
 	this := CreateLlmGatewayKeyRequest{}
 	this.Handle = handle
+	var notifyAccountOwners bool = false
+	this.NotifyAccountOwners = &notifyAccountOwners
 	return &this
 }
 
@@ -49,6 +55,8 @@ func NewCreateLlmGatewayKeyRequest(handle string) *CreateLlmGatewayKeyRequest {
 // but it doesn't guarantee that properties required by API are set
 func NewCreateLlmGatewayKeyRequestWithDefaults() *CreateLlmGatewayKeyRequest {
 	this := CreateLlmGatewayKeyRequest{}
+	var notifyAccountOwners bool = false
+	this.NotifyAccountOwners = &notifyAccountOwners
 	return &this
 }
 
@@ -150,6 +158,70 @@ func (o *CreateLlmGatewayKeyRequest) UnsetSpendLimit() {
 	o.SpendLimit.Unset()
 }
 
+// GetNotifyAccountOwners returns the NotifyAccountOwners field value if set, zero value otherwise.
+func (o *CreateLlmGatewayKeyRequest) GetNotifyAccountOwners() bool {
+	if o == nil || IsNil(o.NotifyAccountOwners) {
+		var ret bool
+		return ret
+	}
+	return *o.NotifyAccountOwners
+}
+
+// GetNotifyAccountOwnersOk returns a tuple with the NotifyAccountOwners field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateLlmGatewayKeyRequest) GetNotifyAccountOwnersOk() (*bool, bool) {
+	if o == nil || IsNil(o.NotifyAccountOwners) {
+		return nil, false
+	}
+	return o.NotifyAccountOwners, true
+}
+
+// HasNotifyAccountOwners returns a boolean if a field has been set.
+func (o *CreateLlmGatewayKeyRequest) HasNotifyAccountOwners() bool {
+	if o != nil && !IsNil(o.NotifyAccountOwners) {
+		return true
+	}
+
+	return false
+}
+
+// SetNotifyAccountOwners gets a reference to the given bool and assigns it to the NotifyAccountOwners field.
+func (o *CreateLlmGatewayKeyRequest) SetNotifyAccountOwners(v bool) {
+	o.NotifyAccountOwners = &v
+}
+
+// GetOwnerIds returns the OwnerIds field value if set, zero value otherwise.
+func (o *CreateLlmGatewayKeyRequest) GetOwnerIds() []string {
+	if o == nil || IsNil(o.OwnerIds) {
+		var ret []string
+		return ret
+	}
+	return o.OwnerIds
+}
+
+// GetOwnerIdsOk returns a tuple with the OwnerIds field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateLlmGatewayKeyRequest) GetOwnerIdsOk() ([]string, bool) {
+	if o == nil || IsNil(o.OwnerIds) {
+		return nil, false
+	}
+	return o.OwnerIds, true
+}
+
+// HasOwnerIds returns a boolean if a field has been set.
+func (o *CreateLlmGatewayKeyRequest) HasOwnerIds() bool {
+	if o != nil && !IsNil(o.OwnerIds) {
+		return true
+	}
+
+	return false
+}
+
+// SetOwnerIds gets a reference to the given []string and assigns it to the OwnerIds field.
+func (o *CreateLlmGatewayKeyRequest) SetOwnerIds(v []string) {
+	o.OwnerIds = v
+}
+
 // GetOrganizationId returns the OrganizationId field value if set, zero value otherwise.
 func (o *CreateLlmGatewayKeyRequest) GetOrganizationId() string {
 	if o == nil || IsNil(o.OrganizationId) {
@@ -198,6 +270,12 @@ func (o CreateLlmGatewayKeyRequest) ToMap() (map[string]interface{}, error) {
 	}
 	if o.SpendLimit.IsSet() {
 		toSerialize["spend_limit"] = o.SpendLimit.Get()
+	}
+	if !IsNil(o.NotifyAccountOwners) {
+		toSerialize["notify_account_owners"] = o.NotifyAccountOwners
+	}
+	if !IsNil(o.OwnerIds) {
+		toSerialize["owner_ids"] = o.OwnerIds
 	}
 	if !IsNil(o.OrganizationId) {
 		toSerialize["organization_id"] = o.OrganizationId
@@ -248,6 +326,8 @@ func (o *CreateLlmGatewayKeyRequest) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "handle")
 		delete(additionalProperties, "note")
 		delete(additionalProperties, "spend_limit")
+		delete(additionalProperties, "notify_account_owners")
+		delete(additionalProperties, "owner_ids")
 		delete(additionalProperties, "organization_id")
 		o.AdditionalProperties = additionalProperties
 	}

@@ -13,6 +13,7 @@ Name | Type | Description | Notes
 **Vhosts** | Pointer to [**ListAccountsForStack200ResponseLinksStack**](ListAccountsForStack200ResponseLinksStack.md) |  | [optional] 
 **Settings** | Pointer to [**ListAccountsForStack200ResponseLinksStack**](ListAccountsForStack200ResponseLinksStack.md) |  | [optional] 
 **CurrentSetting** | Pointer to [**ListAccountsForStack200ResponseLinksStack**](ListAccountsForStack200ResponseLinksStack.md) |  | [optional] 
+**ServiceSizingPolicy** | Pointer to [**ServiceLinksServiceSizingPolicy**](ServiceLinksServiceSizingPolicy.md) |  | [optional] 
 **Self** | Pointer to [**ListAccountsForStack200ResponseLinksStack**](ListAccountsForStack200ResponseLinksStack.md) |  | [optional] 
 
 ## Methods
@@ -258,6 +259,31 @@ SetCurrentSetting sets CurrentSetting field to given value.
 `func (o *ServiceLinks) HasCurrentSetting() bool`
 
 HasCurrentSetting returns a boolean if a field has been set.
+
+### GetServiceSizingPolicy
+
+`func (o *ServiceLinks) GetServiceSizingPolicy() ServiceLinksServiceSizingPolicy`
+
+GetServiceSizingPolicy returns the ServiceSizingPolicy field if non-nil, zero value otherwise.
+
+### GetServiceSizingPolicyOk
+
+`func (o *ServiceLinks) GetServiceSizingPolicyOk() (*ServiceLinksServiceSizingPolicy, bool)`
+
+GetServiceSizingPolicyOk returns a tuple with the ServiceSizingPolicy field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetServiceSizingPolicy
+
+`func (o *ServiceLinks) SetServiceSizingPolicy(v ServiceLinksServiceSizingPolicy)`
+
+SetServiceSizingPolicy sets ServiceSizingPolicy field to given value.
+
+### HasServiceSizingPolicy
+
+`func (o *ServiceLinks) HasServiceSizingPolicy() bool`
+
+HasServiceSizingPolicy returns a boolean if a field has been set.
 
 ### GetSelf
 

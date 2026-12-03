@@ -31,6 +31,9 @@ Name | Type | Description | Notes
 **ScaleDownStep** | **NullableInt32** |  | 
 **UseHorizontalScale** | **bool** |  | 
 **ServiceId** | Pointer to **NullableInt32** |  | [optional] 
+**Label** | Pointer to **NullableString** | Only present on scheduled autoscaling (v2) policies. | [optional] 
+**DefaultForScheduledAutoscaling** | Pointer to **bool** | Only present on scheduled autoscaling (v2) policies. | [optional] 
+**Embedded** | Pointer to [**ServiceSizingPolicyEmbedded**](ServiceSizingPolicyEmbedded.md) |  | [optional] 
 **Links** | Pointer to [**BackupRetentionPolicyLinks**](BackupRetentionPolicyLinks.md) |  | [optional] 
 
 ## Methods
@@ -687,6 +690,91 @@ HasServiceId returns a boolean if a field has been set.
 `func (o *ServiceSizingPolicy) UnsetServiceId()`
 
 UnsetServiceId ensures that no value is present for ServiceId, not even an explicit nil
+### GetLabel
+
+`func (o *ServiceSizingPolicy) GetLabel() string`
+
+GetLabel returns the Label field if non-nil, zero value otherwise.
+
+### GetLabelOk
+
+`func (o *ServiceSizingPolicy) GetLabelOk() (*string, bool)`
+
+GetLabelOk returns a tuple with the Label field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetLabel
+
+`func (o *ServiceSizingPolicy) SetLabel(v string)`
+
+SetLabel sets Label field to given value.
+
+### HasLabel
+
+`func (o *ServiceSizingPolicy) HasLabel() bool`
+
+HasLabel returns a boolean if a field has been set.
+
+### SetLabelNil
+
+`func (o *ServiceSizingPolicy) SetLabelNil(b bool)`
+
+ SetLabelNil sets the value for Label to be an explicit nil
+
+### UnsetLabel
+`func (o *ServiceSizingPolicy) UnsetLabel()`
+
+UnsetLabel ensures that no value is present for Label, not even an explicit nil
+### GetDefaultForScheduledAutoscaling
+
+`func (o *ServiceSizingPolicy) GetDefaultForScheduledAutoscaling() bool`
+
+GetDefaultForScheduledAutoscaling returns the DefaultForScheduledAutoscaling field if non-nil, zero value otherwise.
+
+### GetDefaultForScheduledAutoscalingOk
+
+`func (o *ServiceSizingPolicy) GetDefaultForScheduledAutoscalingOk() (*bool, bool)`
+
+GetDefaultForScheduledAutoscalingOk returns a tuple with the DefaultForScheduledAutoscaling field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetDefaultForScheduledAutoscaling
+
+`func (o *ServiceSizingPolicy) SetDefaultForScheduledAutoscaling(v bool)`
+
+SetDefaultForScheduledAutoscaling sets DefaultForScheduledAutoscaling field to given value.
+
+### HasDefaultForScheduledAutoscaling
+
+`func (o *ServiceSizingPolicy) HasDefaultForScheduledAutoscaling() bool`
+
+HasDefaultForScheduledAutoscaling returns a boolean if a field has been set.
+
+### GetEmbedded
+
+`func (o *ServiceSizingPolicy) GetEmbedded() ServiceSizingPolicyEmbedded`
+
+GetEmbedded returns the Embedded field if non-nil, zero value otherwise.
+
+### GetEmbeddedOk
+
+`func (o *ServiceSizingPolicy) GetEmbeddedOk() (*ServiceSizingPolicyEmbedded, bool)`
+
+GetEmbeddedOk returns a tuple with the Embedded field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetEmbedded
+
+`func (o *ServiceSizingPolicy) SetEmbedded(v ServiceSizingPolicyEmbedded)`
+
+SetEmbedded sets Embedded field to given value.
+
+### HasEmbedded
+
+`func (o *ServiceSizingPolicy) HasEmbedded() bool`
+
+HasEmbedded returns a boolean if a field has been set.
+
 ### GetLinks
 
 `func (o *ServiceSizingPolicy) GetLinks() BackupRetentionPolicyLinks`

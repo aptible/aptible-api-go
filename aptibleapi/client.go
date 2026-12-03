@@ -60,6 +60,8 @@ type APIClient struct {
 
 	BackupsAPI *BackupsAPIService
 
+	CARTRequestsAPI *CARTRequestsAPIService
+
 	CertificatesAPI *CertificatesAPIService
 
 	ClaimsAPI *ClaimsAPIService
@@ -126,6 +128,8 @@ type APIClient struct {
 
 	SshPortalConnectionsAPI *SshPortalConnectionsAPIService
 
+	SslProtocolsAPI *SslProtocolsAPIService
+
 	StacksAPI *StacksAPIService
 
 	VhostsAPI *VhostsAPIService
@@ -156,6 +160,7 @@ func NewAPIClient(cfg *APIConfiguration) *APIClient {
 	c.AppsAPI = (*AppsAPIService)(&c.common)
 	c.BackupRetentionPoliciesAPI = (*BackupRetentionPoliciesAPIService)(&c.common)
 	c.BackupsAPI = (*BackupsAPIService)(&c.common)
+	c.CARTRequestsAPI = (*CARTRequestsAPIService)(&c.common)
 	c.CertificatesAPI = (*CertificatesAPIService)(&c.common)
 	c.ClaimsAPI = (*ClaimsAPIService)(&c.common)
 	c.CodeScanResultsAPI = (*CodeScanResultsAPIService)(&c.common)
@@ -189,6 +194,7 @@ func NewAPIClient(cfg *APIConfiguration) *APIClient {
 	c.SettingsAPI = (*SettingsAPIService)(&c.common)
 	c.SourcesAPI = (*SourcesAPIService)(&c.common)
 	c.SshPortalConnectionsAPI = (*SshPortalConnectionsAPIService)(&c.common)
+	c.SslProtocolsAPI = (*SslProtocolsAPIService)(&c.common)
 	c.StacksAPI = (*StacksAPIService)(&c.common)
 	c.VhostsAPI = (*VhostsAPIService)(&c.common)
 	c.VpcPeersAPI = (*VpcPeersAPIService)(&c.common)

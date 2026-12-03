@@ -876,7 +876,7 @@ Name | Type | Description  | Notes
 
 ## CreateOperationForVhost
 
-> Operation CreateOperationForVhost(ctx, vhostId).NoEmbed(noEmbed).Prefer(prefer).CreateOperationRequest(createOperationRequest).Execute()
+> Operation CreateOperationForVhost(ctx, vhostId).NoEmbed(noEmbed).Prefer(prefer).CreateOperationRequest1(createOperationRequest1).Execute()
 
 create operation
 
@@ -898,11 +898,11 @@ func main() {
 	vhostId := int32(56) // int32 | vhost_id
 	noEmbed := true // bool | When true, omits embedded resources from the response. Also triggered when the Prefer: no_sensitive_extras=true header is present. (optional)
 	prefer := "prefer_example" // string | When set to no_sensitive_extras=true, omits sensitive fields and embedded resources from the response. (optional)
-	createOperationRequest := *openapiclient.NewCreateOperationRequest("Type_example") // CreateOperationRequest |  (optional)
+	createOperationRequest1 := *openapiclient.NewCreateOperationRequest1("Type_example") // CreateOperationRequest1 |  (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.OperationsAPI.CreateOperationForVhost(context.Background(), vhostId).NoEmbed(noEmbed).Prefer(prefer).CreateOperationRequest(createOperationRequest).Execute()
+	resp, r, err := apiClient.OperationsAPI.CreateOperationForVhost(context.Background(), vhostId).NoEmbed(noEmbed).Prefer(prefer).CreateOperationRequest1(createOperationRequest1).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `OperationsAPI.CreateOperationForVhost``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -930,7 +930,7 @@ Name | Type | Description  | Notes
 
  **noEmbed** | **bool** | When true, omits embedded resources from the response. Also triggered when the Prefer: no_sensitive_extras&#x3D;true header is present. | 
  **prefer** | **string** | When set to no_sensitive_extras&#x3D;true, omits sensitive fields and embedded resources from the response. | 
- **createOperationRequest** | [**CreateOperationRequest**](CreateOperationRequest.md) |  | 
+ **createOperationRequest1** | [**CreateOperationRequest1**](CreateOperationRequest1.md) |  | 
 
 ### Return type
 

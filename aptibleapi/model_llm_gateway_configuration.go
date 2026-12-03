@@ -36,7 +36,7 @@ type LlmGatewayConfiguration struct {
 	Models []string `json:"models"`
 	CreatedAt NullableString `json:"created_at"`
 	UpdatedAt NullableString `json:"updated_at"`
-	Links *LlmGatewayConfigurationLinks `json:"_links,omitempty"`
+	Links *ListSslProtocols200ResponseLinks `json:"_links,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -289,9 +289,9 @@ func (o *LlmGatewayConfiguration) SetUpdatedAt(v string) {
 }
 
 // GetLinks returns the Links field value if set, zero value otherwise.
-func (o *LlmGatewayConfiguration) GetLinks() LlmGatewayConfigurationLinks {
+func (o *LlmGatewayConfiguration) GetLinks() ListSslProtocols200ResponseLinks {
 	if o == nil || IsNil(o.Links) {
-		var ret LlmGatewayConfigurationLinks
+		var ret ListSslProtocols200ResponseLinks
 		return ret
 	}
 	return *o.Links
@@ -299,7 +299,7 @@ func (o *LlmGatewayConfiguration) GetLinks() LlmGatewayConfigurationLinks {
 
 // GetLinksOk returns a tuple with the Links field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *LlmGatewayConfiguration) GetLinksOk() (*LlmGatewayConfigurationLinks, bool) {
+func (o *LlmGatewayConfiguration) GetLinksOk() (*ListSslProtocols200ResponseLinks, bool) {
 	if o == nil || IsNil(o.Links) {
 		return nil, false
 	}
@@ -315,8 +315,8 @@ func (o *LlmGatewayConfiguration) HasLinks() bool {
 	return false
 }
 
-// SetLinks gets a reference to the given LlmGatewayConfigurationLinks and assigns it to the Links field.
-func (o *LlmGatewayConfiguration) SetLinks(v LlmGatewayConfigurationLinks) {
+// SetLinks gets a reference to the given ListSslProtocols200ResponseLinks and assigns it to the Links field.
+func (o *LlmGatewayConfiguration) SetLinks(v ListSslProtocols200ResponseLinks) {
 	o.Links = &v
 }
 

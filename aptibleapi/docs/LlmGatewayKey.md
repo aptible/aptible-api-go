@@ -9,23 +9,25 @@ Name | Type | Description | Notes
 **Handle** | **string** | User-provided handle for the key (unique within the organization) | 
 **Note** | **NullableString** | User-provided note | 
 **SpendLimit** | **NullableString** | Spend limit in USD for this key (decimal, serialized as string). Null means the key has no limit of its own. Never exceeds the organization&#39;s spend_limit: lowering that lowers any key that was above it. | 
+**NotifyAccountOwners** | **bool** | Whether the organization&#39;s Account Owners are CC&#39;d on this key&#39;s spend alerts. By default only the key&#39;s owners are notified. | 
 **OrganizationId** | **string** | The organization this key belongs to | 
 **CreatedAt** | **NullableString** |  | 
 **UpdatedAt** | **NullableString** |  | 
 **GatewayUrl** | **NullableString** | Customer-facing LLM Gateway endpoint URL | 
 **TokenPrefix** | **NullableString** | The first characters of the key&#39;s token, safe to display and enough to tell keys apart | 
-**CreatedBy** | **map[string]interface{}** | User who created the key | 
+**CreatedBy** | **map[string]interface{}** | User who created the key. Kept for audit only; it grants nothing. | 
 **RevokedAt** | **NullableString** | Timestamp when the key was revoked | 
 **RevokedBy** | **map[string]interface{}** | User who revoked the key | 
 **Status** | **string** | Key status (ACTIVE or REVOKED) | 
 **Token** | Pointer to **NullableString** | Secret API key value (only present on creation) | [optional] 
+**Embedded** | Pointer to [**LlmGatewayKeyEmbedded**](LlmGatewayKeyEmbedded.md) |  | [optional] 
 **Links** | Pointer to [**LlmGatewayKeyLinks**](LlmGatewayKeyLinks.md) |  | [optional] 
 
 ## Methods
 
 ### NewLlmGatewayKey
 
-`func NewLlmGatewayKey(id int32, metaType string, handle string, note NullableString, spendLimit NullableString, organizationId string, createdAt NullableString, updatedAt NullableString, gatewayUrl NullableString, tokenPrefix NullableString, createdBy map[string]interface{}, revokedAt NullableString, revokedBy map[string]interface{}, status string, ) *LlmGatewayKey`
+`func NewLlmGatewayKey(id int32, metaType string, handle string, note NullableString, spendLimit NullableString, notifyAccountOwners bool, organizationId string, createdAt NullableString, updatedAt NullableString, gatewayUrl NullableString, tokenPrefix NullableString, createdBy map[string]interface{}, revokedAt NullableString, revokedBy map[string]interface{}, status string, ) *LlmGatewayKey`
 
 NewLlmGatewayKey instantiates a new LlmGatewayKey object
 This constructor will assign default values to properties that have it defined,
@@ -160,6 +162,26 @@ SetSpendLimit sets SpendLimit field to given value.
 `func (o *LlmGatewayKey) UnsetSpendLimit()`
 
 UnsetSpendLimit ensures that no value is present for SpendLimit, not even an explicit nil
+### GetNotifyAccountOwners
+
+`func (o *LlmGatewayKey) GetNotifyAccountOwners() bool`
+
+GetNotifyAccountOwners returns the NotifyAccountOwners field if non-nil, zero value otherwise.
+
+### GetNotifyAccountOwnersOk
+
+`func (o *LlmGatewayKey) GetNotifyAccountOwnersOk() (*bool, bool)`
+
+GetNotifyAccountOwnersOk returns a tuple with the NotifyAccountOwners field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetNotifyAccountOwners
+
+`func (o *LlmGatewayKey) SetNotifyAccountOwners(v bool)`
+
+SetNotifyAccountOwners sets NotifyAccountOwners field to given value.
+
+
 ### GetOrganizationId
 
 `func (o *LlmGatewayKey) GetOrganizationId() string`
@@ -445,6 +467,31 @@ HasToken returns a boolean if a field has been set.
 `func (o *LlmGatewayKey) UnsetToken()`
 
 UnsetToken ensures that no value is present for Token, not even an explicit nil
+### GetEmbedded
+
+`func (o *LlmGatewayKey) GetEmbedded() LlmGatewayKeyEmbedded`
+
+GetEmbedded returns the Embedded field if non-nil, zero value otherwise.
+
+### GetEmbeddedOk
+
+`func (o *LlmGatewayKey) GetEmbeddedOk() (*LlmGatewayKeyEmbedded, bool)`
+
+GetEmbeddedOk returns a tuple with the Embedded field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetEmbedded
+
+`func (o *LlmGatewayKey) SetEmbedded(v LlmGatewayKeyEmbedded)`
+
+SetEmbedded sets Embedded field to given value.
+
+### HasEmbedded
+
+`func (o *LlmGatewayKey) HasEmbedded() bool`
+
+HasEmbedded returns a boolean if a field has been set.
+
 ### GetLinks
 
 `func (o *LlmGatewayKey) GetLinks() LlmGatewayKeyLinks`
