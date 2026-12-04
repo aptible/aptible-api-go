@@ -1713,7 +1713,7 @@ type ApiCreateOperationForVhostRequest struct {
 	vhostId int32
 	noEmbed *bool
 	prefer *string
-	createOperationRequest *CreateOperationRequest
+	createOperationRequest1 *CreateOperationRequest1
 }
 
 // When true, omits embedded resources from the response. Also triggered when the Prefer: no_sensitive_extras&#x3D;true header is present.
@@ -1728,8 +1728,8 @@ func (r ApiCreateOperationForVhostRequest) Prefer(prefer string) ApiCreateOperat
 	return r
 }
 
-func (r ApiCreateOperationForVhostRequest) CreateOperationRequest(createOperationRequest CreateOperationRequest) ApiCreateOperationForVhostRequest {
-	r.createOperationRequest = &createOperationRequest
+func (r ApiCreateOperationForVhostRequest) CreateOperationRequest1(createOperationRequest1 CreateOperationRequest1) ApiCreateOperationForVhostRequest {
+	r.createOperationRequest1 = &createOperationRequest1
 	return r
 }
 
@@ -1800,7 +1800,7 @@ func (a *OperationsAPIService) CreateOperationForVhostExecute(r ApiCreateOperati
 		parameterAddToHeaderOrQuery(localVarHeaderParams, "Prefer", r.prefer, "simple", "")
 	}
 	// body params
-	localVarPostBody = r.createOperationRequest
+	localVarPostBody = r.createOperationRequest1
 	if r.ctx != nil {
 		// API Key Authentication
 		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {

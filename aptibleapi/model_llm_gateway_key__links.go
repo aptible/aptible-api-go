@@ -20,6 +20,7 @@ var _ MappedNullable = &LlmGatewayKeyLinks{}
 
 // LlmGatewayKeyLinks struct for LlmGatewayKeyLinks
 type LlmGatewayKeyLinks struct {
+	Owners *ListAccountsForStack200ResponseLinksStack `json:"owners,omitempty"`
 	Operations *ListAccountsForStack200ResponseLinksStack `json:"operations,omitempty"`
 	Self *ListAccountsForStack200ResponseLinksStack `json:"self,omitempty"`
 	AdditionalProperties map[string]interface{}
@@ -42,6 +43,38 @@ func NewLlmGatewayKeyLinks() *LlmGatewayKeyLinks {
 func NewLlmGatewayKeyLinksWithDefaults() *LlmGatewayKeyLinks {
 	this := LlmGatewayKeyLinks{}
 	return &this
+}
+
+// GetOwners returns the Owners field value if set, zero value otherwise.
+func (o *LlmGatewayKeyLinks) GetOwners() ListAccountsForStack200ResponseLinksStack {
+	if o == nil || IsNil(o.Owners) {
+		var ret ListAccountsForStack200ResponseLinksStack
+		return ret
+	}
+	return *o.Owners
+}
+
+// GetOwnersOk returns a tuple with the Owners field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *LlmGatewayKeyLinks) GetOwnersOk() (*ListAccountsForStack200ResponseLinksStack, bool) {
+	if o == nil || IsNil(o.Owners) {
+		return nil, false
+	}
+	return o.Owners, true
+}
+
+// HasOwners returns a boolean if a field has been set.
+func (o *LlmGatewayKeyLinks) HasOwners() bool {
+	if o != nil && !IsNil(o.Owners) {
+		return true
+	}
+
+	return false
+}
+
+// SetOwners gets a reference to the given ListAccountsForStack200ResponseLinksStack and assigns it to the Owners field.
+func (o *LlmGatewayKeyLinks) SetOwners(v ListAccountsForStack200ResponseLinksStack) {
+	o.Owners = &v
 }
 
 // GetOperations returns the Operations field value if set, zero value otherwise.
@@ -118,6 +151,9 @@ func (o LlmGatewayKeyLinks) MarshalJSON() ([]byte, error) {
 
 func (o LlmGatewayKeyLinks) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.Owners) {
+		toSerialize["owners"] = o.Owners
+	}
 	if !IsNil(o.Operations) {
 		toSerialize["operations"] = o.Operations
 	}
@@ -146,6 +182,7 @@ func (o *LlmGatewayKeyLinks) UnmarshalJSON(data []byte) (err error) {
 	additionalProperties := make(map[string]interface{})
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "owners")
 		delete(additionalProperties, "operations")
 		delete(additionalProperties, "self")
 		o.AdditionalProperties = additionalProperties

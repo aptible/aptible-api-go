@@ -48,6 +48,11 @@ type ServiceSizingPolicy struct {
 	ScaleDownStep NullableInt32 `json:"scale_down_step"`
 	UseHorizontalScale bool `json:"use_horizontal_scale"`
 	ServiceId NullableInt32 `json:"service_id,omitempty"`
+	// Only present on scheduled autoscaling (v2) policies.
+	Label NullableString `json:"label,omitempty"`
+	// Only present on scheduled autoscaling (v2) policies.
+	DefaultForScheduledAutoscaling *bool `json:"default_for_scheduled_autoscaling,omitempty"`
+	Embedded *ServiceSizingPolicyEmbedded `json:"_embedded,omitempty"`
 	Links *BackupRetentionPolicyLinks `json:"_links,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
@@ -779,6 +784,112 @@ func (o *ServiceSizingPolicy) UnsetServiceId() {
 	o.ServiceId.Unset()
 }
 
+// GetLabel returns the Label field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ServiceSizingPolicy) GetLabel() string {
+	if o == nil || IsNil(o.Label.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.Label.Get()
+}
+
+// GetLabelOk returns a tuple with the Label field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ServiceSizingPolicy) GetLabelOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Label.Get(), o.Label.IsSet()
+}
+
+// HasLabel returns a boolean if a field has been set.
+func (o *ServiceSizingPolicy) HasLabel() bool {
+	if o != nil && o.Label.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetLabel gets a reference to the given NullableString and assigns it to the Label field.
+func (o *ServiceSizingPolicy) SetLabel(v string) {
+	o.Label.Set(&v)
+}
+// SetLabelNil sets the value for Label to be an explicit nil
+func (o *ServiceSizingPolicy) SetLabelNil() {
+	o.Label.Set(nil)
+}
+
+// UnsetLabel ensures that no value is present for Label, not even an explicit nil
+func (o *ServiceSizingPolicy) UnsetLabel() {
+	o.Label.Unset()
+}
+
+// GetDefaultForScheduledAutoscaling returns the DefaultForScheduledAutoscaling field value if set, zero value otherwise.
+func (o *ServiceSizingPolicy) GetDefaultForScheduledAutoscaling() bool {
+	if o == nil || IsNil(o.DefaultForScheduledAutoscaling) {
+		var ret bool
+		return ret
+	}
+	return *o.DefaultForScheduledAutoscaling
+}
+
+// GetDefaultForScheduledAutoscalingOk returns a tuple with the DefaultForScheduledAutoscaling field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ServiceSizingPolicy) GetDefaultForScheduledAutoscalingOk() (*bool, bool) {
+	if o == nil || IsNil(o.DefaultForScheduledAutoscaling) {
+		return nil, false
+	}
+	return o.DefaultForScheduledAutoscaling, true
+}
+
+// HasDefaultForScheduledAutoscaling returns a boolean if a field has been set.
+func (o *ServiceSizingPolicy) HasDefaultForScheduledAutoscaling() bool {
+	if o != nil && !IsNil(o.DefaultForScheduledAutoscaling) {
+		return true
+	}
+
+	return false
+}
+
+// SetDefaultForScheduledAutoscaling gets a reference to the given bool and assigns it to the DefaultForScheduledAutoscaling field.
+func (o *ServiceSizingPolicy) SetDefaultForScheduledAutoscaling(v bool) {
+	o.DefaultForScheduledAutoscaling = &v
+}
+
+// GetEmbedded returns the Embedded field value if set, zero value otherwise.
+func (o *ServiceSizingPolicy) GetEmbedded() ServiceSizingPolicyEmbedded {
+	if o == nil || IsNil(o.Embedded) {
+		var ret ServiceSizingPolicyEmbedded
+		return ret
+	}
+	return *o.Embedded
+}
+
+// GetEmbeddedOk returns a tuple with the Embedded field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ServiceSizingPolicy) GetEmbeddedOk() (*ServiceSizingPolicyEmbedded, bool) {
+	if o == nil || IsNil(o.Embedded) {
+		return nil, false
+	}
+	return o.Embedded, true
+}
+
+// HasEmbedded returns a boolean if a field has been set.
+func (o *ServiceSizingPolicy) HasEmbedded() bool {
+	if o != nil && !IsNil(o.Embedded) {
+		return true
+	}
+
+	return false
+}
+
+// SetEmbedded gets a reference to the given ServiceSizingPolicyEmbedded and assigns it to the Embedded field.
+func (o *ServiceSizingPolicy) SetEmbedded(v ServiceSizingPolicyEmbedded) {
+	o.Embedded = &v
+}
+
 // GetLinks returns the Links field value if set, zero value otherwise.
 func (o *ServiceSizingPolicy) GetLinks() BackupRetentionPolicyLinks {
 	if o == nil || IsNil(o.Links) {
@@ -849,6 +960,15 @@ func (o ServiceSizingPolicy) ToMap() (map[string]interface{}, error) {
 	toSerialize["use_horizontal_scale"] = o.UseHorizontalScale
 	if o.ServiceId.IsSet() {
 		toSerialize["service_id"] = o.ServiceId.Get()
+	}
+	if o.Label.IsSet() {
+		toSerialize["label"] = o.Label.Get()
+	}
+	if !IsNil(o.DefaultForScheduledAutoscaling) {
+		toSerialize["default_for_scheduled_autoscaling"] = o.DefaultForScheduledAutoscaling
+	}
+	if !IsNil(o.Embedded) {
+		toSerialize["_embedded"] = o.Embedded
 	}
 	if !IsNil(o.Links) {
 		toSerialize["_links"] = o.Links
@@ -948,6 +1068,9 @@ func (o *ServiceSizingPolicy) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "scale_down_step")
 		delete(additionalProperties, "use_horizontal_scale")
 		delete(additionalProperties, "service_id")
+		delete(additionalProperties, "label")
+		delete(additionalProperties, "default_for_scheduled_autoscaling")
+		delete(additionalProperties, "_embedded")
 		delete(additionalProperties, "_links")
 		o.AdditionalProperties = additionalProperties
 	}

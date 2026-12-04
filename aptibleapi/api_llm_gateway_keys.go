@@ -368,6 +368,7 @@ type ApiListLlmGatewayKeysRequest struct {
 	ctx context.Context
 	ApiService *LlmGatewayKeysAPIService
 	organizationId *string
+	soleOwnerId *string
 	page *int32
 	perPage *int32
 	noEmbed *bool
@@ -377,6 +378,12 @@ type ApiListLlmGatewayKeysRequest struct {
 // Filter by organization ID
 func (r ApiListLlmGatewayKeysRequest) OrganizationId(organizationId string) ApiListLlmGatewayKeysRequest {
 	r.organizationId = &organizationId
+	return r
+}
+
+// Only active keys whose one owner is this user, which removing the user from the organization would orphan
+func (r ApiListLlmGatewayKeysRequest) SoleOwnerId(soleOwnerId string) ApiListLlmGatewayKeysRequest {
+	r.soleOwnerId = &soleOwnerId
 	return r
 }
 
@@ -446,6 +453,9 @@ func (a *LlmGatewayKeysAPIService) ListLlmGatewayKeysExecute(r ApiListLlmGateway
 
 	if r.organizationId != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "organization_id", r.organizationId, "form", "")
+	}
+	if r.soleOwnerId != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "sole_owner_id", r.soleOwnerId, "form", "")
 	}
 	if r.page != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
@@ -573,8 +583,8 @@ func (r ApiRevokeLlmGatewayKeyRequest) Execute() (*LlmGatewayKey, *http.Response
 /*
 RevokeLlmGatewayKey revoke llm_gateway_key
 
-Revokes the specified LLM Gateway key. Available to the organization's owners and to
-whoever created the key. Revoking a key that is already revoked returns it unchanged.
+Revokes the specified LLM Gateway key. Available to the organization's owners and to the
+key's owners. Revoking a key that is already revoked returns it unchanged.
 
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
@@ -748,11 +758,11 @@ func (r ApiUpdateLlmGatewayKeyRequest) Execute() (*LlmGatewayKey, *http.Response
 /*
 UpdateLlmGatewayKey update llm_gateway_key
 
-Changes a key's handle and/or spend_limit. Nothing else about a key can be changed.
-Available to the organization's owners and to whoever created the key.
+Changes a key's handle, spend_limit and/or notify_account_owners. Nothing else about a key can
+be changed. Available to the organization's owners and to the key's owners.
 
-At least one of handle and spend_limit must be sent, and only what is sent changes.
-Sending a null or blank spend_limit removes the key's limit.
+At least one of handle, spend_limit and notify_account_owners must be sent, and only what is
+sent changes. Sending a null or blank spend_limit removes the key's limit.
 
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
@@ -860,6 +870,175 @@ func (a *LlmGatewayKeysAPIService) UpdateLlmGatewayKeyExecute(r ApiUpdateLlmGate
 					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
 					newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 403 {
+			var v ModelError
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 404 {
+			var v ModelError
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 422 {
+			var v ModelError
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+			var v ModelError
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiUpdateLlmGatewayKeyOwnersRequest struct {
+	ctx context.Context
+	ApiService *LlmGatewayKeysAPIService
+	id int32
+	updateLlmGatewayKeyOwnersRequest *UpdateLlmGatewayKeyOwnersRequest
+}
+
+func (r ApiUpdateLlmGatewayKeyOwnersRequest) UpdateLlmGatewayKeyOwnersRequest(updateLlmGatewayKeyOwnersRequest UpdateLlmGatewayKeyOwnersRequest) ApiUpdateLlmGatewayKeyOwnersRequest {
+	r.updateLlmGatewayKeyOwnersRequest = &updateLlmGatewayKeyOwnersRequest
+	return r
+}
+
+func (r ApiUpdateLlmGatewayKeyOwnersRequest) Execute() (*LlmGatewayKey, *http.Response, error) {
+	return r.ApiService.UpdateLlmGatewayKeyOwnersExecute(r)
+}
+
+/*
+UpdateLlmGatewayKeyOwners update llm_gateway_key owners
+
+Replaces the key's owners with owner_ids. Available to the organization's owners and to the
+key's owners. Records an update_owners operation listing who was added and who was removed,
+unless the list is unchanged.
+
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param id id
+ @return ApiUpdateLlmGatewayKeyOwnersRequest
+*/
+func (a *LlmGatewayKeysAPIService) UpdateLlmGatewayKeyOwners(ctx context.Context, id int32) ApiUpdateLlmGatewayKeyOwnersRequest {
+	return ApiUpdateLlmGatewayKeyOwnersRequest{
+		ApiService: a,
+		ctx: ctx,
+		id: id,
+	}
+}
+
+// Execute executes the request
+//  @return LlmGatewayKey
+func (a *LlmGatewayKeysAPIService) UpdateLlmGatewayKeyOwnersExecute(r ApiUpdateLlmGatewayKeyOwnersRequest) (*LlmGatewayKey, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPut
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *LlmGatewayKey
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "LlmGatewayKeysAPIService.UpdateLlmGatewayKeyOwners")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/llm_gateway_keys/{id}/owners"
+	localVarPath = strings.Replace(localVarPath, "{"+"id"+"}", url.PathEscape(parameterValueToString(r.id, "id")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/hal+json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.updateLlmGatewayKeyOwnersRequest
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["token"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
 			var v ModelError

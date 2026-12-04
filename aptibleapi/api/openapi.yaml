@@ -19,6 +19,7 @@ tags:
 - name: Apps
 - name: BackupRetentionPolicies
 - name: Backups
+- name: CARTRequests
 - name: Claims
 - name: Certificates
 - name: CodeScanResults
@@ -55,6 +56,7 @@ tags:
 - name: Settings
 - name: Sources
 - name: SshPortalConnections
+- name: SslProtocols
 - name: Stacks
 - name: Vhosts
 - name: VpcPeers
@@ -608,6 +610,188 @@ paths:
       summary: show activity_report
       tags:
       - ActivityReports
+  /organizations/{organization_id}/cart_requests:
+    get:
+      description: |
+        Returns whether CART is enabled for the organization and, when it is,
+        the organization's review requests, newest first. Owners of the organization only.
+        An organization that is not enabled gets `enabled: false` and no requests.
+      operationId: ListCARTRequests
+      parameters:
+      - description: organization_id
+        explode: false
+        in: path
+        name: organization_id
+        required: true
+        schema:
+          type: string
+        style: simple
+      - description: Current page of paginated results
+        explode: true
+        in: query
+        name: page
+        required: false
+        schema:
+          type: integer
+        style: form
+      - description: Number of results to return per page
+        explode: true
+        in: query
+        name: per_page
+        required: false
+        schema:
+          type: integer
+        style: form
+      responses:
+        "200":
+          content:
+            application/hal+json:
+              schema:
+                $ref: '#/components/schemas/ListCARTRequests_200_response'
+          description: successful
+        default:
+          content:
+            application/hal+json:
+              schema:
+                $ref: '#/components/schemas/error'
+          description: Error response. Often a 4xx or 5xx status code
+      summary: list cart_requests
+      tags:
+      - CARTRequests
+    post:
+      description: |
+        Requests a Red Team Review (CART) for the organization. Owners of an enabled
+        organization only, and the terms must be accepted. An organization may have
+        one open request (requested, running or in_review) at a time; while one is
+        open, a new request is refused with 422 and the message "Your organization
+        already has a Red Team Review in progress." Aptible staff acting on an
+        owner's behalf are refused with 403.
+      operationId: CreateCARTRequest
+      parameters:
+      - description: organization_id
+        explode: false
+        in: path
+        name: organization_id
+        required: true
+        schema:
+          type: string
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateCARTRequest_request'
+      responses:
+        "201":
+          content:
+            application/hal+json:
+              schema:
+                $ref: '#/components/schemas/cart_request'
+          description: created
+        default:
+          content:
+            application/hal+json:
+              schema:
+                $ref: '#/components/schemas/error'
+          description: Error response. Often a 4xx or 5xx status code
+      summary: create cart_request
+      tags:
+      - CARTRequests
+  /cart_requests/{id}:
+    get:
+      description: Returns a Red Team Review (CART) request. Owners of an enabled
+        organization only.
+      operationId: GetCARTRequest
+      parameters:
+      - description: id
+        explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          type: integer
+        style: simple
+      responses:
+        "200":
+          content:
+            application/hal+json:
+              schema:
+                $ref: '#/components/schemas/cart_request'
+          description: successful
+        default:
+          content:
+            application/hal+json:
+              schema:
+                $ref: '#/components/schemas/error'
+          description: Error response. Often a 4xx or 5xx status code
+      summary: show cart_request
+      tags:
+      - CARTRequests
+  /cart_requests/{id}/cancel:
+    post:
+      description: |
+        Cancels an open request (requested, running or in_review). Owners of an enabled
+        organization only, with a token that can write. A request that is already delivered,
+        declined or canceled is refused with 422. Once canceled, the organization may
+        request again. Aptible staff acting on an owner's behalf are refused with 403.
+      operationId: CancelCARTRequest
+      parameters:
+      - description: id
+        explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          type: integer
+        style: simple
+      responses:
+        "200":
+          content:
+            application/hal+json:
+              schema:
+                $ref: '#/components/schemas/cart_request'
+          description: successful
+        default:
+          content:
+            application/hal+json:
+              schema:
+                $ref: '#/components/schemas/error'
+          description: Error response. Often a 4xx or 5xx status code
+      summary: cancel a cart_request
+      tags:
+      - CARTRequests
+  /cart_requests/{id}/downloads:
+    post:
+      description: |
+        Returns a short-lived URL for the delivered report, when that URL expires, and the
+        password that opens the report. Owners of an enabled organization only, and only once
+        the request is delivered. Aptible staff acting on an owner's behalf are refused with 403.
+      operationId: CreateCARTRequestDownload
+      parameters:
+      - description: id
+        explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          type: integer
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CreateCARTRequestDownload_200_response'
+          description: successful
+        default:
+          content:
+            application/hal+json:
+              schema:
+                $ref: '#/components/schemas/error'
+          description: Error response. Often a 4xx or 5xx status code
+      summary: download a cart_request report
+      tags:
+      - CARTRequests
   /accounts/{account_id}/apps:
     get:
       description: Returns a paginated list of apps belonging to the specified account.
@@ -5059,6 +5243,16 @@ paths:
         schema:
           type: string
         style: form
+      - description: "Only active keys whose one owner is this user, which removing\
+          \ the user from the organization would orphan"
+        explode: true
+        in: query
+        name: sole_owner_id
+        required: false
+        schema:
+          format: uuid
+          type: string
+        style: form
       - description: Current page of paginated results
         explode: true
         in: query
@@ -5167,7 +5361,8 @@ paths:
             application/hal+json:
               schema:
                 $ref: '#/components/schemas/error'
-          description: invalid handle or spend_limit
+          description: "invalid handle or spend_limit, or an owner who is not a member\
+            \ of the organization"
         default:
           content:
             application/hal+json:
@@ -5180,8 +5375,8 @@ paths:
   /llm_gateway_keys/{id}:
     delete:
       description: |
-        Revokes the specified LLM Gateway key. Available to the organization's owners and to
-        whoever created the key. Revoking a key that is already revoked returns it unchanged.
+        Revokes the specified LLM Gateway key. Available to the organization's owners and to the
+        key's owners. Revoking a key that is already revoked returns it unchanged.
       operationId: RevokeLlmGatewayKey
       parameters:
       - description: LLM Gateway Key database ID
@@ -5303,11 +5498,11 @@ paths:
       - LlmGatewayKeys
     patch:
       description: |
-        Changes a key's handle and/or spend_limit. Nothing else about a key can be changed.
-        Available to the organization's owners and to whoever created the key.
+        Changes a key's handle, spend_limit and/or notify_account_owners. Nothing else about a key can
+        be changed. Available to the organization's owners and to the key's owners.
 
-        At least one of handle and spend_limit must be sent, and only what is sent changes.
-        Sending a null or blank spend_limit removes the key's limit.
+        At least one of handle, spend_limit and notify_account_owners must be sent, and only what is
+        sent changes. Sending a null or blank spend_limit removes the key's limit.
       operationId: UpdateLlmGatewayKey
       parameters:
       - description: LLM Gateway Key database ID
@@ -5355,7 +5550,8 @@ paths:
             application/hal+json:
               schema:
                 $ref: '#/components/schemas/error'
-          description: neither handle nor spend_limit was sent
+          description: "none of handle, spend_limit and notify_account_owners was\
+            \ sent"
         "403":
           content:
             application/hal+json:
@@ -5375,7 +5571,8 @@ paths:
               schema:
                 $ref: '#/components/schemas/error'
           description: "handle is blank or already used by another key in the organization,\
-            \ or spend_limit is negative or exceeds the organization's spend_limit"
+            \ spend_limit is negative or exceeds the organization's spend_limit, or\
+            \ notify_account_owners is null"
         default:
           content:
             application/hal+json:
@@ -5383,6 +5580,63 @@ paths:
                 $ref: '#/components/schemas/error'
           description: Error response. Often a 4xx or 5xx status code
       summary: update llm_gateway_key
+      tags:
+      - LlmGatewayKeys
+  /llm_gateway_keys/{id}/owners:
+    put:
+      description: |
+        Replaces the key's owners with owner_ids. Available to the organization's owners and to the
+        key's owners. Records an update_owners operation listing who was added and who was removed,
+        unless the list is unchanged.
+      operationId: UpdateLlmGatewayKeyOwners
+      parameters:
+      - description: id
+        explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          type: integer
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateLlmGatewayKeyOwners_request'
+      responses:
+        "200":
+          content:
+            application/hal+json:
+              schema:
+                $ref: '#/components/schemas/llm_gateway_key'
+          description: successful
+        "403":
+          content:
+            application/hal+json:
+              schema:
+                $ref: '#/components/schemas/error'
+          description: "organization not enrolled, or the caller may not change this\
+            \ key's owners"
+        "404":
+          content:
+            application/hal+json:
+              schema:
+                $ref: '#/components/schemas/error'
+          description: not found
+        "422":
+          content:
+            application/hal+json:
+              schema:
+                $ref: '#/components/schemas/error'
+          description: "owner_ids is empty, or lists a user who is not a member of\
+            \ the organization"
+        default:
+          content:
+            application/hal+json:
+              schema:
+                $ref: '#/components/schemas/error'
+          description: Error response. Often a 4xx or 5xx status code
+      summary: update llm_gateway_key owners
       tags:
       - LlmGatewayKeys
   /accounts/{account_id}/llm_keys:
@@ -8194,7 +8448,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CreateOperationRequest'
+              $ref: '#/components/schemas/CreateOperationRequest_1'
       responses:
         "201":
           content:
@@ -9746,6 +10000,68 @@ paths:
       summary: update service_sizing_policy
       tags:
       - ServiceSizingPolicies
+  /services/{service_id}/service_sizing_policies/batch:
+    put:
+      description: |
+        Replaces the full set of scheduled autoscaling policies for the specified
+        service in one request. Exactly one `default_service_policy` must be given:
+        it is the baseline the scheduled policies deviate from, and it may not carry
+        schedules. Every entry in `scheduled_service_policies` must carry at least
+        one schedule, and no two schedules across the service's policies may claim
+        the same minute of the week. Pass an existing policy's `id` to update it,
+        and `_destroy` to remove it. Assigning `schedules` replaces a policy's whole
+        schedule set. Returns the service's resulting policies.
+      operationId: BatchUpdateServiceSizingPolicies
+      parameters:
+      - description: service_id
+        explode: false
+        in: path
+        name: service_id
+        required: true
+        schema:
+          type: integer
+        style: simple
+      - description: "When true, omits embedded resources from the response. Also\
+          \ triggered when the Prefer: no_sensitive_extras=true header is present."
+        explode: true
+        in: query
+        name: no_embed
+        required: false
+        schema:
+          type: boolean
+        style: form
+      - description: "When set to no_sensitive_extras=true, omits sensitive fields\
+          \ and embedded resources from the response."
+        explode: false
+        in: header
+        name: Prefer
+        required: false
+        schema:
+          enum:
+          - no_sensitive_extras=true
+          type: string
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BatchUpdateServiceSizingPolicies_request'
+      responses:
+        "200":
+          content:
+            application/hal+json:
+              schema:
+                $ref: '#/components/schemas/BatchUpdateServiceSizingPolicies_200_response'
+          description: successful
+        default:
+          content:
+            application/hal+json:
+              schema:
+                $ref: '#/components/schemas/error'
+          description: Error response. Often a 4xx or 5xx status code
+      summary: batch update service_sizing_policies
+      tags:
+      - ServiceSizingPolicies
   /services/{service_id}/service_sizing_policy:
     delete:
       description: Deletes the service sizing policy for the specified service.
@@ -11034,6 +11350,49 @@ paths:
       summary: show ssh_portal_connection
       tags:
       - SshPortalConnections
+  /ssl_protocols:
+    get:
+      description: "Returns the list of supported TLS protocol/PFS/PQ combinations\
+        \ and their corresponding ALB SSL policy name, for use with the SSL_PROTOCOLS_OVERRIDE\
+        \ setting on `alb` platform vhosts."
+      operationId: ListSslProtocols
+      parameters:
+      - description: "When true, omits embedded resources from the response. Also\
+          \ triggered when the Prefer: no_sensitive_extras=true header is present."
+        explode: true
+        in: query
+        name: no_embed
+        required: false
+        schema:
+          type: boolean
+        style: form
+      - description: "When set to no_sensitive_extras=true, omits sensitive fields\
+          \ and embedded resources from the response."
+        explode: false
+        in: header
+        name: Prefer
+        required: false
+        schema:
+          enum:
+          - no_sensitive_extras=true
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/hal+json:
+              schema:
+                $ref: '#/components/schemas/ListSslProtocols_200_response'
+          description: successful
+        default:
+          content:
+            application/hal+json:
+              schema:
+                $ref: '#/components/schemas/error'
+          description: Error response. Often a 4xx or 5xx status code
+      summary: list ssl_protocols
+      tags:
+      - SslProtocols
   /stacks:
     get:
       description: Returns a paginated list of all stacks accessible to the current
@@ -12155,6 +12514,56 @@ components:
       - manual
       - size
       - updated_at
+    cart_request:
+      properties:
+        id:
+          type: integer
+        _type:
+          type: string
+        organization_id:
+          type: string
+        status:
+          enum:
+          - requested
+          - running
+          - in_review
+          - delivered
+          - declined
+          - canceled
+          type: string
+        requested_at:
+          format: dateTime
+          type: string
+        requested_by_email:
+          type: string
+          x-nullable: true
+        terms_version:
+          type: string
+        delivered_at:
+          format: dateTime
+          type: string
+          x-nullable: true
+        downloadable:
+          description: Whether the report can be downloaded (the request is delivered)
+          type: boolean
+        created_at:
+          format: dateTime
+          type: string
+        updated_at:
+          format: dateTime
+          type: string
+        _links:
+          $ref: '#/components/schemas/cart_request__links'
+      required:
+      - _type
+      - created_at
+      - downloadable
+      - id
+      - organization_id
+      - requested_at
+      - status
+      - terms_version
+      - updated_at
     certificate:
       properties:
         id:
@@ -12875,7 +13284,7 @@ components:
           type: string
           x-nullable: true
         _links:
-          $ref: '#/components/schemas/llm_gateway_configuration__links'
+          $ref: '#/components/schemas/ListSslProtocols_200_response__links'
       required:
       - _type
       - created_at
@@ -12906,6 +13315,10 @@ components:
             \ spend_limit: lowering that lowers any key that was above it."
           type: string
           x-nullable: true
+        notify_account_owners:
+          description: Whether the organization's Account Owners are CC'd on this
+            key's spend alerts. By default only the key's owners are notified.
+          type: boolean
         organization_id:
           description: The organization this key belongs to
           type: string
@@ -12927,7 +13340,7 @@ components:
           type: string
           x-nullable: true
         created_by:
-          description: User who created the key
+          description: User who created the key. Kept for audit only; it grants nothing.
           type: object
           x-nullable: true
         revoked_at:
@@ -12946,6 +13359,8 @@ components:
           description: Secret API key value (only present on creation)
           type: string
           x-nullable: true
+        _embedded:
+          $ref: '#/components/schemas/llm_gateway_key__embedded'
         _links:
           $ref: '#/components/schemas/llm_gateway_key__links'
       required:
@@ -12956,6 +13371,7 @@ components:
       - handle
       - id
       - note
+      - notify_account_owners
       - organization_id
       - revoked_at
       - revoked_by
@@ -12963,6 +13379,40 @@ components:
       - status
       - token_prefix
       - updated_at
+    llm_gateway_key_owner:
+      properties:
+        _type:
+          type: string
+        id:
+          type: integer
+        user_id:
+          format: uuid
+          type: string
+        name:
+          description: "The user's name, or null if the user no longer exists"
+          type: string
+          x-nullable: true
+        email:
+          description: "The user's email, or null if the user no longer exists"
+          type: string
+          x-nullable: true
+        assigned_by_user_id:
+          description: Who made the user an owner. Null for owners added when ownership
+            was introduced.
+          format: uuid
+          type: string
+          x-nullable: true
+        created_at:
+          format: dateTime
+          type: string
+      required:
+      - _type
+      - assigned_by_user_id
+      - created_at
+      - email
+      - id
+      - name
+      - user_id
     llm_key:
       properties:
         id:
@@ -13332,6 +13782,14 @@ components:
           type: object
         sensitive_settings:
           type: object
+        waf_status_request:
+          type: string
+          x-nullable: true
+        waf_enabled_rulesets:
+          items:
+            type: string
+          type: array
+          x-nullable: true
         _links:
           $ref: '#/components/schemas/operation__links'
       required:
@@ -13484,7 +13942,7 @@ components:
           format: dateTime
           type: string
         _links:
-          $ref: '#/components/schemas/llm_gateway_configuration__links'
+          $ref: '#/components/schemas/ListSslProtocols_200_response__links'
       required:
       - _type
       - compliance_dashboard_access
@@ -13643,6 +14101,15 @@ components:
         service_id:
           type: integer
           x-nullable: true
+        label:
+          description: Only present on scheduled autoscaling (v2) policies.
+          type: string
+          x-nullable: true
+        default_for_scheduled_autoscaling:
+          description: Only present on scheduled autoscaling (v2) policies.
+          type: boolean
+        _embedded:
+          $ref: '#/components/schemas/service_sizing_policy__embedded'
         _links:
           $ref: '#/components/schemas/backup_retention_policy__links'
       required:
@@ -13672,6 +14139,49 @@ components:
       - scaling_enabled
       - updated_at
       - use_horizontal_scale
+    service_sizing_policy_schedule:
+      properties:
+        id:
+          type: integer
+        _type:
+          type: string
+        service_sizing_policy_id:
+          type: integer
+        type:
+          enum:
+          - daily
+          - range
+          type: string
+        start_day:
+          description: "Day of the week, 0 (Sunday) through 6. Null for `daily` schedules."
+          type: integer
+          x-nullable: true
+        start_time:
+          description: Time of day as `HH:MM`.
+          type: string
+        end_day:
+          description: "Day of the week, 0 (Sunday) through 6. Null for `daily` schedules."
+          type: integer
+          x-nullable: true
+        end_time:
+          description: Time of day as `HH:MM`.
+          type: string
+        created_at:
+          type: string
+        updated_at:
+          type: string
+        _links:
+          type: object
+      required:
+      - created_at
+      - end_day
+      - end_time
+      - id
+      - service_sizing_policy_id
+      - start_day
+      - start_time
+      - type
+      - updated_at
     service:
       properties:
         id:
@@ -13800,6 +14310,18 @@ components:
       - ssh_pty
       - ssh_user
       - updated_at
+    ssl_protocol:
+      properties:
+        _type:
+          type: string
+        value:
+          type: string
+        elb_supported:
+          type: boolean
+      required:
+      - _type
+      - elb_supported
+      - value
     stack:
       properties:
         id:
@@ -13893,6 +14415,38 @@ components:
       - version
       - vpc_cidr
       - vpc_id
+    waf_config:
+      properties:
+        id:
+          type: integer
+        _type:
+          type: string
+        status:
+          enum:
+          - enabled
+          - disabled
+          - monitor_only
+          type: string
+        enabled_rulesets:
+          items:
+            enum:
+            - owasp
+            - known_bad_ip
+            - bad_inputs
+            type: string
+          type: array
+        created_at:
+          format: dateTime
+          type: string
+        deleted_at:
+          format: dateTime
+          type: string
+          x-nullable: true
+        updated_at:
+          format: dateTime
+          type: string
+        _links:
+          $ref: '#/components/schemas/waf_config__links'
     vhost:
       properties:
         id:
@@ -13921,6 +14475,10 @@ components:
         security_group_id:
           type: string
           x-nullable: true
+        security_group_ids:
+          items:
+            type: string
+          type: array
         external_host:
           type: string
           x-nullable: true
@@ -14006,6 +14564,8 @@ components:
         load_balancing_algorithm_type:
           type: string
           x-nullable: true
+        _embedded:
+          $ref: '#/components/schemas/vhost__embedded'
         _links:
           $ref: '#/components/schemas/vhost__links'
       required:
@@ -14037,6 +14597,7 @@ components:
       - network_load_balancer_arn
       - platform
       - security_group_id
+      - security_group_ids
       - shared
       - shared_fingerprint
       - status
@@ -14277,6 +14838,68 @@ components:
       - current_page
       - per_page
       - total_count
+      type: object
+    ListCARTRequests_200_response__embedded:
+      properties:
+        cart_requests:
+          items:
+            $ref: '#/components/schemas/cart_request'
+          type: array
+      type: object
+    ListCARTRequests_200_response:
+      properties:
+        enabled:
+          description: Whether the organization may request reviews
+          type: boolean
+        _embedded:
+          $ref: '#/components/schemas/ListCARTRequests_200_response__embedded'
+        _links:
+          type: object
+        total_count:
+          type: integer
+        per_page:
+          type: integer
+        current_page:
+          type: integer
+      required:
+      - _embedded
+      - _links
+      - current_page
+      - enabled
+      - per_page
+      - total_count
+      type: object
+    CreateCARTRequest_request:
+      properties:
+        terms_accepted:
+          description: Must be true
+          type: boolean
+        terms_version:
+          description: "The version of the terms the client showed. Optional; the\
+            \ request records the current version, and any other version is refused\
+            \ with 422"
+          type: string
+      required:
+      - terms_accepted
+      type: object
+    CreateCARTRequestDownload_200_response:
+      example:
+        password: password
+        expires_at: 2000-01-23T04:56:07.000+00:00
+        url: https://openapi-generator.tech
+      properties:
+        url:
+          format: uri
+          type: string
+        expires_at:
+          format: date-time
+          type: string
+        password:
+          type: string
+      required:
+      - expires_at
+      - password
+      - url
       type: object
     ListAppsForAccount_200_response__embedded:
       properties:
@@ -15137,6 +15760,19 @@ components:
             \ spend_limit. Omit it, or send null, for a key with no limit of its own."
           type: number
           x-nullable: true
+        notify_account_owners:
+          default: false
+          description: Whether the organization's Account Owners are CC'd on this
+            key's spend alerts. By default only the key's owners are notified.
+          type: boolean
+        owner_ids:
+          description: "Users to make owners of the key, each of whom must be a member\
+            \ of the organization. The creator is always an owner, whether or not\
+            \ they are listed."
+          items:
+            format: uuid
+            type: string
+          type: array
         organization_id:
           description: "The organization to create the key in. Required unless the\
             \ caller belongs to exactly one organization, in which case it is inferred\
@@ -15156,6 +15792,23 @@ components:
             \ Must not exceed the organization's spend_limit."
           type: number
           x-nullable: true
+        notify_account_owners:
+          description: Whether the organization's Account Owners are CC'd on this
+            key's spend alerts.
+          type: boolean
+      type: object
+    UpdateLlmGatewayKeyOwners_request:
+      properties:
+        owner_ids:
+          description: "The key's new owners, each of whom must be a member of the\
+            \ organization"
+          items:
+            format: uuid
+            type: string
+          minItems: 1
+          type: array
+      required:
+      - owner_ids
       type: object
     ListLlmKeysForAccount_200_response__embedded:
       properties:
@@ -15719,6 +16372,94 @@ components:
           type: boolean
           x-omitempty: false
       type: object
+    CreateOperationRequest_1:
+      properties:
+        type:
+          type: string
+        git_ref:
+          type: string
+        disk_size:
+          type: integer
+        container_count:
+          type: integer
+          x-omitempty: false
+        container_size:
+          type: integer
+        command:
+          type: string
+        env:
+          additionalProperties:
+            type: string
+          type: object
+        handle:
+          type: string
+        certificate:
+          type: string
+        private_key:
+          type: string
+        destination_region:
+          type: string
+        interactive:
+          type: boolean
+          x-omitempty: false
+        destination_account:
+          format: uri
+          type: string
+        destination_account_id:
+          type: integer
+        deploy_image_id:
+          type: integer
+        waf_status_request:
+          type: string
+        waf_enabled_rulesets:
+          items:
+            type: string
+          type: array
+        docker_ref:
+          type: string
+        automated:
+          type: boolean
+          x-omitempty: false
+        key_arn:
+          type: string
+        instance_profile:
+          type: string
+        provisioned_iops:
+          type: integer
+        daily:
+          type: integer
+        monthly:
+          type: integer
+        yearly:
+          type: integer
+        pitr_days:
+          type: integer
+        make_copy:
+          type: boolean
+          x-omitempty: false
+        keep_final:
+          type: boolean
+          x-omitempty: false
+        enable_backups:
+          type: boolean
+          x-omitempty: false
+        enable_pitr:
+          type: boolean
+          x-omitempty: false
+        settings:
+          additionalProperties:
+            type: string
+          description: Non-sensitive settings for the operation
+          type: object
+        sensitive_settings:
+          additionalProperties:
+            type: string
+          description: Sensitive settings for the operation (encrypted)
+          type: object
+      required:
+      - type
+      title: CreateOperationRequest
+      type: object
     ListPermissionsForAccount_200_response__embedded:
       properties:
         permissions:
@@ -15910,6 +16651,162 @@ components:
           type: integer
         use_horizontal_scale:
           type: boolean
+      type: object
+    BatchUpdateServiceSizingPolicies_request_default_service_policy:
+      description: The baseline policy. Must not carry schedules.
+      properties:
+        id:
+          type: integer
+        label:
+          type: string
+        default_for_scheduled_autoscaling:
+          type: boolean
+        metric_lookback_seconds:
+          type: integer
+        percentile:
+          type: number
+        post_scale_up_cooldown_seconds:
+          type: integer
+        post_scale_down_cooldown_seconds:
+          type: integer
+        post_release_cooldown_seconds:
+          type: integer
+        mem_cpu_ratio_r_threshold:
+          type: number
+        mem_cpu_ratio_c_threshold:
+          type: number
+        mem_scale_up_threshold:
+          type: number
+        mem_scale_down_threshold:
+          type: number
+        minimum_memory:
+          type: integer
+        maximum_memory:
+          type: integer
+        autoscaling:
+          type: string
+        min_cpu_threshold:
+          type: number
+        max_cpu_threshold:
+          type: number
+        min_containers:
+          type: integer
+        max_containers:
+          type: integer
+        scale_up_step:
+          type: integer
+        scale_down_step:
+          type: integer
+        use_horizontal_scale:
+          type: boolean
+        scaling_enabled:
+          type: boolean
+      type: object
+    BatchUpdateServiceSizingPolicies_request_scheduled_service_policies_inner_schedules_inner:
+      properties:
+        type:
+          enum:
+          - daily
+          - range
+          type: string
+        start_day:
+          description: "Day of the week, 0 (Sunday) through 6. Required for `range`."
+          type: integer
+        end_day:
+          description: "Day of the week, 0 (Sunday) through 6. Required for `range`."
+          type: integer
+        start_time:
+          description: Time of day as `HH:MM`.
+          type: string
+        end_time:
+          description: Time of day as `HH:MM`.
+          type: string
+      type: object
+    BatchUpdateServiceSizingPolicies_request_scheduled_service_policies_inner:
+      properties:
+        id:
+          type: integer
+        _destroy:
+          description: Removes the policy identified by `id`.
+          type: boolean
+        label:
+          type: string
+        default_for_scheduled_autoscaling:
+          type: boolean
+        schedules:
+          items:
+            $ref: '#/components/schemas/BatchUpdateServiceSizingPolicies_request_scheduled_service_policies_inner_schedules_inner'
+          type: array
+        metric_lookback_seconds:
+          type: integer
+        percentile:
+          type: number
+        post_scale_up_cooldown_seconds:
+          type: integer
+        post_scale_down_cooldown_seconds:
+          type: integer
+        post_release_cooldown_seconds:
+          type: integer
+        mem_cpu_ratio_r_threshold:
+          type: number
+        mem_cpu_ratio_c_threshold:
+          type: number
+        mem_scale_up_threshold:
+          type: number
+        mem_scale_down_threshold:
+          type: number
+        minimum_memory:
+          type: integer
+        maximum_memory:
+          type: integer
+        autoscaling:
+          type: string
+        min_cpu_threshold:
+          type: number
+        max_cpu_threshold:
+          type: number
+        min_containers:
+          type: integer
+        max_containers:
+          type: integer
+        scale_up_step:
+          type: integer
+        scale_down_step:
+          type: integer
+        use_horizontal_scale:
+          type: boolean
+        scaling_enabled:
+          type: boolean
+      type: object
+    BatchUpdateServiceSizingPolicies_request:
+      properties:
+        default_service_policy:
+          $ref: '#/components/schemas/BatchUpdateServiceSizingPolicies_request_default_service_policy'
+        scheduled_service_policies:
+          items:
+            $ref: '#/components/schemas/BatchUpdateServiceSizingPolicies_request_scheduled_service_policies_inner'
+          type: array
+      required:
+      - default_service_policy
+      type: object
+    BatchUpdateServiceSizingPolicies_200_response:
+      properties:
+        _embedded:
+          $ref: '#/components/schemas/ListServiceSizingPoliciesForAccount_200_response__embedded'
+        total_count:
+          type: integer
+        per_page:
+          type: integer
+        current_page:
+          type: integer
+        _links:
+          $ref: '#/components/schemas/ListDatabaseImages_200_response__links'
+      required:
+      - _embedded
+      - _links
+      - current_page
+      - per_page
+      - total_count
       type: object
     ListServicesForAccount_200_response__embedded:
       properties:
@@ -16105,6 +17002,28 @@ components:
           type: string
       required:
       - ssh_public_key
+      type: object
+    ListSslProtocols_200_response__embedded:
+      properties:
+        ssl_protocols:
+          items:
+            $ref: '#/components/schemas/ssl_protocol'
+          type: array
+      type: object
+    ListSslProtocols_200_response__links:
+      properties:
+        self:
+          $ref: '#/components/schemas/ListAccountsForStack_200_response__links_stack'
+      type: object
+    ListSslProtocols_200_response:
+      properties:
+        _embedded:
+          $ref: '#/components/schemas/ListSslProtocols_200_response__embedded'
+        _links:
+          $ref: '#/components/schemas/ListSslProtocols_200_response__links'
+      required:
+      - _embedded
+      - _links
       type: object
     ListStacks_200_response__embedded:
       properties:
@@ -16424,6 +17343,20 @@ components:
         self:
           $ref: '#/components/schemas/ListAccountsForStack_200_response__links_stack'
       type: object
+    cart_request__links_downloads:
+      description: Present only when the request is downloadable
+      properties:
+        href:
+          format: uri
+          type: string
+      type: object
+    cart_request__links:
+      properties:
+        self:
+          $ref: '#/components/schemas/ListAccountsForStack_200_response__links_stack'
+        downloads:
+          $ref: '#/components/schemas/cart_request__links_downloads'
+      type: object
     certificate__links:
       properties:
         account:
@@ -16612,13 +17545,20 @@ components:
         self:
           $ref: '#/components/schemas/ListAccountsForStack_200_response__links_stack'
       type: object
-    llm_gateway_configuration__links:
+    llm_gateway_key__embedded:
       properties:
-        self:
-          $ref: '#/components/schemas/ListAccountsForStack_200_response__links_stack'
+        owners:
+          description: "The users accountable for the key, who can manage it and receive\
+            \ its spend alerts. A key with no owners is orphaned, and its spend alerts\
+            \ go to the Account Owners."
+          items:
+            $ref: '#/components/schemas/llm_gateway_key_owner'
+          type: array
       type: object
     llm_gateway_key__links:
       properties:
+        owners:
+          $ref: '#/components/schemas/ListAccountsForStack_200_response__links_stack'
         operations:
           $ref: '#/components/schemas/ListAccountsForStack_200_response__links_stack'
         self:
@@ -16775,6 +17715,22 @@ components:
         self:
           $ref: '#/components/schemas/ListAccountsForStack_200_response__links_stack'
       type: object
+    service_sizing_policy__embedded:
+      description: Only present on scheduled autoscaling (v2) policies.
+      properties:
+        service_sizing_policy_schedules:
+          items:
+            $ref: '#/components/schemas/service_sizing_policy_schedule'
+          type: array
+      type: object
+    service__links_service_sizing_policy:
+      description: Link to the service's sizing policy. Omitted when the service has
+        no policy.
+      properties:
+        href:
+          format: uri
+          type: string
+      type: object
     service__links:
       properties:
         account:
@@ -16795,6 +17751,8 @@ components:
           $ref: '#/components/schemas/ListAccountsForStack_200_response__links_stack'
         current_setting:
           $ref: '#/components/schemas/ListAccountsForStack_200_response__links_stack'
+        service_sizing_policy:
+          $ref: '#/components/schemas/service__links_service_sizing_policy'
         self:
           $ref: '#/components/schemas/ListAccountsForStack_200_response__links_stack'
       type: object
@@ -16829,6 +17787,13 @@ components:
         vpc_peers:
           $ref: '#/components/schemas/ListAccountsForStack_200_response__links_stack'
         self:
+          $ref: '#/components/schemas/ListAccountsForStack_200_response__links_stack'
+      type: object
+    waf_config__links:
+      properties:
+        self:
+          $ref: '#/components/schemas/ListAccountsForStack_200_response__links_stack'
+        vhost:
           $ref: '#/components/schemas/ListAccountsForStack_200_response__links_stack'
       type: object
     vhost_acme_configuration_challenges_inner_from:
@@ -16869,8 +17834,15 @@ components:
           type: array
       type: object
       x-nullable: true
+    vhost__embedded:
+      properties:
+        waf_config:
+          $ref: '#/components/schemas/waf_config'
+      type: object
     vhost__links:
       properties:
+        waf_configs:
+          $ref: '#/components/schemas/ListAccountsForStack_200_response__links_stack'
         service:
           $ref: '#/components/schemas/ListAccountsForStack_200_response__links_stack'
         certificate:
@@ -16880,6 +17852,8 @@ components:
         settings:
           $ref: '#/components/schemas/ListAccountsForStack_200_response__links_stack'
         current_setting:
+          $ref: '#/components/schemas/ListAccountsForStack_200_response__links_stack'
+        waf_config:
           $ref: '#/components/schemas/ListAccountsForStack_200_response__links_stack'
         self:
           $ref: '#/components/schemas/ListAccountsForStack_200_response__links_stack'

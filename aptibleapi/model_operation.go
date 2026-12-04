@@ -56,6 +56,8 @@ type Operation struct {
 	EnablePitr NullableBool `json:"enable_pitr"`
 	Settings map[string]interface{} `json:"settings"`
 	SensitiveSettings map[string]interface{} `json:"sensitive_settings,omitempty"`
+	WafStatusRequest NullableString `json:"waf_status_request,omitempty"`
+	WafEnabledRulesets []string `json:"waf_enabled_rulesets,omitempty"`
 	Links *OperationLinks `json:"_links,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
@@ -1041,6 +1043,81 @@ func (o *Operation) SetSensitiveSettings(v map[string]interface{}) {
 	o.SensitiveSettings = v
 }
 
+// GetWafStatusRequest returns the WafStatusRequest field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *Operation) GetWafStatusRequest() string {
+	if o == nil || IsNil(o.WafStatusRequest.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.WafStatusRequest.Get()
+}
+
+// GetWafStatusRequestOk returns a tuple with the WafStatusRequest field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Operation) GetWafStatusRequestOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.WafStatusRequest.Get(), o.WafStatusRequest.IsSet()
+}
+
+// HasWafStatusRequest returns a boolean if a field has been set.
+func (o *Operation) HasWafStatusRequest() bool {
+	if o != nil && o.WafStatusRequest.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetWafStatusRequest gets a reference to the given NullableString and assigns it to the WafStatusRequest field.
+func (o *Operation) SetWafStatusRequest(v string) {
+	o.WafStatusRequest.Set(&v)
+}
+// SetWafStatusRequestNil sets the value for WafStatusRequest to be an explicit nil
+func (o *Operation) SetWafStatusRequestNil() {
+	o.WafStatusRequest.Set(nil)
+}
+
+// UnsetWafStatusRequest ensures that no value is present for WafStatusRequest, not even an explicit nil
+func (o *Operation) UnsetWafStatusRequest() {
+	o.WafStatusRequest.Unset()
+}
+
+// GetWafEnabledRulesets returns the WafEnabledRulesets field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *Operation) GetWafEnabledRulesets() []string {
+	if o == nil {
+		var ret []string
+		return ret
+	}
+	return o.WafEnabledRulesets
+}
+
+// GetWafEnabledRulesetsOk returns a tuple with the WafEnabledRulesets field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Operation) GetWafEnabledRulesetsOk() ([]string, bool) {
+	if o == nil || IsNil(o.WafEnabledRulesets) {
+		return nil, false
+	}
+	return o.WafEnabledRulesets, true
+}
+
+// HasWafEnabledRulesets returns a boolean if a field has been set.
+func (o *Operation) HasWafEnabledRulesets() bool {
+	if o != nil && !IsNil(o.WafEnabledRulesets) {
+		return true
+	}
+
+	return false
+}
+
+// SetWafEnabledRulesets gets a reference to the given []string and assigns it to the WafEnabledRulesets field.
+func (o *Operation) SetWafEnabledRulesets(v []string) {
+	o.WafEnabledRulesets = v
+}
+
 // GetLinks returns the Links field value if set, zero value otherwise.
 func (o *Operation) GetLinks() OperationLinks {
 	if o == nil || IsNil(o.Links) {
@@ -1125,6 +1202,12 @@ func (o Operation) ToMap() (map[string]interface{}, error) {
 	toSerialize["settings"] = o.Settings
 	if !IsNil(o.SensitiveSettings) {
 		toSerialize["sensitive_settings"] = o.SensitiveSettings
+	}
+	if o.WafStatusRequest.IsSet() {
+		toSerialize["waf_status_request"] = o.WafStatusRequest.Get()
+	}
+	if o.WafEnabledRulesets != nil {
+		toSerialize["waf_enabled_rulesets"] = o.WafEnabledRulesets
 	}
 	if !IsNil(o.Links) {
 		toSerialize["_links"] = o.Links
@@ -1237,6 +1320,8 @@ func (o *Operation) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "enable_pitr")
 		delete(additionalProperties, "settings")
 		delete(additionalProperties, "sensitive_settings")
+		delete(additionalProperties, "waf_status_request")
+		delete(additionalProperties, "waf_enabled_rulesets")
 		delete(additionalProperties, "_links")
 		o.AdditionalProperties = additionalProperties
 	}

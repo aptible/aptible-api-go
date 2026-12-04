@@ -6,6 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Handle** | Pointer to **string** | New handle for the key, unique within the organization | [optional] 
 **SpendLimit** | Pointer to **NullableFloat32** | New spend limit in USD for this key, or null to remove it. Must not exceed the organization&#39;s spend_limit. | [optional] 
+**NotifyAccountOwners** | Pointer to **bool** | Whether the organization&#39;s Account Owners are CC&#39;d on this key&#39;s spend alerts. | [optional] 
 
 ## Methods
 
@@ -86,6 +87,31 @@ HasSpendLimit returns a boolean if a field has been set.
 `func (o *UpdateLlmGatewayKeyRequest) UnsetSpendLimit()`
 
 UnsetSpendLimit ensures that no value is present for SpendLimit, not even an explicit nil
+### GetNotifyAccountOwners
+
+`func (o *UpdateLlmGatewayKeyRequest) GetNotifyAccountOwners() bool`
+
+GetNotifyAccountOwners returns the NotifyAccountOwners field if non-nil, zero value otherwise.
+
+### GetNotifyAccountOwnersOk
+
+`func (o *UpdateLlmGatewayKeyRequest) GetNotifyAccountOwnersOk() (*bool, bool)`
+
+GetNotifyAccountOwnersOk returns a tuple with the NotifyAccountOwners field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetNotifyAccountOwners
+
+`func (o *UpdateLlmGatewayKeyRequest) SetNotifyAccountOwners(v bool)`
+
+SetNotifyAccountOwners sets NotifyAccountOwners field to given value.
+
+### HasNotifyAccountOwners
+
+`func (o *UpdateLlmGatewayKeyRequest) HasNotifyAccountOwners() bool`
+
+HasNotifyAccountOwners returns a boolean if a field has been set.
+
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

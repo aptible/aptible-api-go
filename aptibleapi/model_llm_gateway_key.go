@@ -30,6 +30,8 @@ type LlmGatewayKey struct {
 	Note NullableString `json:"note"`
 	// Spend limit in USD for this key (decimal, serialized as string). Null means the key has no limit of its own. Never exceeds the organization's spend_limit: lowering that lowers any key that was above it.
 	SpendLimit NullableString `json:"spend_limit"`
+	// Whether the organization's Account Owners are CC'd on this key's spend alerts. By default only the key's owners are notified.
+	NotifyAccountOwners bool `json:"notify_account_owners"`
 	// The organization this key belongs to
 	OrganizationId string `json:"organization_id"`
 	CreatedAt NullableString `json:"created_at"`
@@ -38,7 +40,7 @@ type LlmGatewayKey struct {
 	GatewayUrl NullableString `json:"gateway_url"`
 	// The first characters of the key's token, safe to display and enough to tell keys apart
 	TokenPrefix NullableString `json:"token_prefix"`
-	// User who created the key
+	// User who created the key. Kept for audit only; it grants nothing.
 	CreatedBy map[string]interface{} `json:"created_by"`
 	// Timestamp when the key was revoked
 	RevokedAt NullableString `json:"revoked_at"`
@@ -48,6 +50,7 @@ type LlmGatewayKey struct {
 	Status string `json:"status"`
 	// Secret API key value (only present on creation)
 	Token NullableString `json:"token,omitempty"`
+	Embedded *LlmGatewayKeyEmbedded `json:"_embedded,omitempty"`
 	Links *LlmGatewayKeyLinks `json:"_links,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
@@ -58,13 +61,14 @@ type _LlmGatewayKey LlmGatewayKey
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewLlmGatewayKey(id int32, metaType string, handle string, note NullableString, spendLimit NullableString, organizationId string, createdAt NullableString, updatedAt NullableString, gatewayUrl NullableString, tokenPrefix NullableString, createdBy map[string]interface{}, revokedAt NullableString, revokedBy map[string]interface{}, status string) *LlmGatewayKey {
+func NewLlmGatewayKey(id int32, metaType string, handle string, note NullableString, spendLimit NullableString, notifyAccountOwners bool, organizationId string, createdAt NullableString, updatedAt NullableString, gatewayUrl NullableString, tokenPrefix NullableString, createdBy map[string]interface{}, revokedAt NullableString, revokedBy map[string]interface{}, status string) *LlmGatewayKey {
 	this := LlmGatewayKey{}
 	this.Id = id
 	this.MetaType = metaType
 	this.Handle = handle
 	this.Note = note
 	this.SpendLimit = spendLimit
+	this.NotifyAccountOwners = notifyAccountOwners
 	this.OrganizationId = organizationId
 	this.CreatedAt = createdAt
 	this.UpdatedAt = updatedAt
@@ -207,6 +211,30 @@ func (o *LlmGatewayKey) GetSpendLimitOk() (*string, bool) {
 // SetSpendLimit sets field value
 func (o *LlmGatewayKey) SetSpendLimit(v string) {
 	o.SpendLimit.Set(&v)
+}
+
+// GetNotifyAccountOwners returns the NotifyAccountOwners field value
+func (o *LlmGatewayKey) GetNotifyAccountOwners() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.NotifyAccountOwners
+}
+
+// GetNotifyAccountOwnersOk returns a tuple with the NotifyAccountOwners field value
+// and a boolean to check if the value has been set.
+func (o *LlmGatewayKey) GetNotifyAccountOwnersOk() (*bool, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.NotifyAccountOwners, true
+}
+
+// SetNotifyAccountOwners sets field value
+func (o *LlmGatewayKey) SetNotifyAccountOwners(v bool) {
+	o.NotifyAccountOwners = v
 }
 
 // GetOrganizationId returns the OrganizationId field value
@@ -481,6 +509,38 @@ func (o *LlmGatewayKey) UnsetToken() {
 	o.Token.Unset()
 }
 
+// GetEmbedded returns the Embedded field value if set, zero value otherwise.
+func (o *LlmGatewayKey) GetEmbedded() LlmGatewayKeyEmbedded {
+	if o == nil || IsNil(o.Embedded) {
+		var ret LlmGatewayKeyEmbedded
+		return ret
+	}
+	return *o.Embedded
+}
+
+// GetEmbeddedOk returns a tuple with the Embedded field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *LlmGatewayKey) GetEmbeddedOk() (*LlmGatewayKeyEmbedded, bool) {
+	if o == nil || IsNil(o.Embedded) {
+		return nil, false
+	}
+	return o.Embedded, true
+}
+
+// HasEmbedded returns a boolean if a field has been set.
+func (o *LlmGatewayKey) HasEmbedded() bool {
+	if o != nil && !IsNil(o.Embedded) {
+		return true
+	}
+
+	return false
+}
+
+// SetEmbedded gets a reference to the given LlmGatewayKeyEmbedded and assigns it to the Embedded field.
+func (o *LlmGatewayKey) SetEmbedded(v LlmGatewayKeyEmbedded) {
+	o.Embedded = &v
+}
+
 // GetLinks returns the Links field value if set, zero value otherwise.
 func (o *LlmGatewayKey) GetLinks() LlmGatewayKeyLinks {
 	if o == nil || IsNil(o.Links) {
@@ -528,6 +588,7 @@ func (o LlmGatewayKey) ToMap() (map[string]interface{}, error) {
 	toSerialize["handle"] = o.Handle
 	toSerialize["note"] = o.Note.Get()
 	toSerialize["spend_limit"] = o.SpendLimit.Get()
+	toSerialize["notify_account_owners"] = o.NotifyAccountOwners
 	toSerialize["organization_id"] = o.OrganizationId
 	toSerialize["created_at"] = o.CreatedAt.Get()
 	toSerialize["updated_at"] = o.UpdatedAt.Get()
@@ -543,6 +604,9 @@ func (o LlmGatewayKey) ToMap() (map[string]interface{}, error) {
 	toSerialize["status"] = o.Status
 	if o.Token.IsSet() {
 		toSerialize["token"] = o.Token.Get()
+	}
+	if !IsNil(o.Embedded) {
+		toSerialize["_embedded"] = o.Embedded
 	}
 	if !IsNil(o.Links) {
 		toSerialize["_links"] = o.Links
@@ -565,6 +629,7 @@ func (o *LlmGatewayKey) UnmarshalJSON(data []byte) (err error) {
 		"handle",
 		"note",
 		"spend_limit",
+		"notify_account_owners",
 		"organization_id",
 		"created_at",
 		"updated_at",
@@ -608,6 +673,7 @@ func (o *LlmGatewayKey) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "handle")
 		delete(additionalProperties, "note")
 		delete(additionalProperties, "spend_limit")
+		delete(additionalProperties, "notify_account_owners")
 		delete(additionalProperties, "organization_id")
 		delete(additionalProperties, "created_at")
 		delete(additionalProperties, "updated_at")
@@ -618,6 +684,7 @@ func (o *LlmGatewayKey) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "revoked_by")
 		delete(additionalProperties, "status")
 		delete(additionalProperties, "token")
+		delete(additionalProperties, "_embedded")
 		delete(additionalProperties, "_links")
 		o.AdditionalProperties = additionalProperties
 	}

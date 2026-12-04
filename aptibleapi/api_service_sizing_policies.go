@@ -24,6 +24,167 @@ import (
 // ServiceSizingPoliciesAPIService ServiceSizingPoliciesAPI service
 type ServiceSizingPoliciesAPIService service
 
+type ApiBatchUpdateServiceSizingPoliciesRequest struct {
+	ctx context.Context
+	ApiService *ServiceSizingPoliciesAPIService
+	serviceId int32
+	noEmbed *bool
+	prefer *string
+	batchUpdateServiceSizingPoliciesRequest *BatchUpdateServiceSizingPoliciesRequest
+}
+
+// When true, omits embedded resources from the response. Also triggered when the Prefer: no_sensitive_extras&#x3D;true header is present.
+func (r ApiBatchUpdateServiceSizingPoliciesRequest) NoEmbed(noEmbed bool) ApiBatchUpdateServiceSizingPoliciesRequest {
+	r.noEmbed = &noEmbed
+	return r
+}
+
+// When set to no_sensitive_extras&#x3D;true, omits sensitive fields and embedded resources from the response.
+func (r ApiBatchUpdateServiceSizingPoliciesRequest) Prefer(prefer string) ApiBatchUpdateServiceSizingPoliciesRequest {
+	r.prefer = &prefer
+	return r
+}
+
+func (r ApiBatchUpdateServiceSizingPoliciesRequest) BatchUpdateServiceSizingPoliciesRequest(batchUpdateServiceSizingPoliciesRequest BatchUpdateServiceSizingPoliciesRequest) ApiBatchUpdateServiceSizingPoliciesRequest {
+	r.batchUpdateServiceSizingPoliciesRequest = &batchUpdateServiceSizingPoliciesRequest
+	return r
+}
+
+func (r ApiBatchUpdateServiceSizingPoliciesRequest) Execute() (*BatchUpdateServiceSizingPolicies200Response, *http.Response, error) {
+	return r.ApiService.BatchUpdateServiceSizingPoliciesExecute(r)
+}
+
+/*
+BatchUpdateServiceSizingPolicies batch update service_sizing_policies
+
+Replaces the full set of scheduled autoscaling policies for the specified
+service in one request. Exactly one `default_service_policy` must be given:
+it is the baseline the scheduled policies deviate from, and it may not carry
+schedules. Every entry in `scheduled_service_policies` must carry at least
+one schedule, and no two schedules across the service's policies may claim
+the same minute of the week. Pass an existing policy's `id` to update it,
+and `_destroy` to remove it. Assigning `schedules` replaces a policy's whole
+schedule set. Returns the service's resulting policies.
+
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param serviceId service_id
+ @return ApiBatchUpdateServiceSizingPoliciesRequest
+*/
+func (a *ServiceSizingPoliciesAPIService) BatchUpdateServiceSizingPolicies(ctx context.Context, serviceId int32) ApiBatchUpdateServiceSizingPoliciesRequest {
+	return ApiBatchUpdateServiceSizingPoliciesRequest{
+		ApiService: a,
+		ctx: ctx,
+		serviceId: serviceId,
+	}
+}
+
+// Execute executes the request
+//  @return BatchUpdateServiceSizingPolicies200Response
+func (a *ServiceSizingPoliciesAPIService) BatchUpdateServiceSizingPoliciesExecute(r ApiBatchUpdateServiceSizingPoliciesRequest) (*BatchUpdateServiceSizingPolicies200Response, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPut
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *BatchUpdateServiceSizingPolicies200Response
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ServiceSizingPoliciesAPIService.BatchUpdateServiceSizingPolicies")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/services/{service_id}/service_sizing_policies/batch"
+	localVarPath = strings.Replace(localVarPath, "{"+"service_id"+"}", url.PathEscape(parameterValueToString(r.serviceId, "serviceId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	if r.noEmbed != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "no_embed", r.noEmbed, "form", "")
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/hal+json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.prefer != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Prefer", r.prefer, "simple", "")
+	}
+	// body params
+	localVarPostBody = r.batchUpdateServiceSizingPoliciesRequest
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["token"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+			var v ModelError
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type ApiCreateServiceSizingPolicyRequest struct {
 	ctx context.Context
 	ApiService *ServiceSizingPoliciesAPIService

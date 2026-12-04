@@ -4,6 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**Owners** | Pointer to [**ListAccountsForStack200ResponseLinksStack**](ListAccountsForStack200ResponseLinksStack.md) |  | [optional] 
 **Operations** | Pointer to [**ListAccountsForStack200ResponseLinksStack**](ListAccountsForStack200ResponseLinksStack.md) |  | [optional] 
 **Self** | Pointer to [**ListAccountsForStack200ResponseLinksStack**](ListAccountsForStack200ResponseLinksStack.md) |  | [optional] 
 
@@ -25,6 +26,31 @@ will change when the set of required properties is changed
 NewLlmGatewayKeyLinksWithDefaults instantiates a new LlmGatewayKeyLinks object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
+
+### GetOwners
+
+`func (o *LlmGatewayKeyLinks) GetOwners() ListAccountsForStack200ResponseLinksStack`
+
+GetOwners returns the Owners field if non-nil, zero value otherwise.
+
+### GetOwnersOk
+
+`func (o *LlmGatewayKeyLinks) GetOwnersOk() (*ListAccountsForStack200ResponseLinksStack, bool)`
+
+GetOwnersOk returns a tuple with the Owners field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOwners
+
+`func (o *LlmGatewayKeyLinks) SetOwners(v ListAccountsForStack200ResponseLinksStack)`
+
+SetOwners sets Owners field to given value.
+
+### HasOwners
+
+`func (o *LlmGatewayKeyLinks) HasOwners() bool`
+
+HasOwners returns a boolean if a field has been set.
 
 ### GetOperations
 

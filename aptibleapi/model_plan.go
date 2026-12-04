@@ -36,7 +36,7 @@ type Plan struct {
 	ComplianceDashboardAccess bool `json:"compliance_dashboard_access"`
 	CreatedAt string `json:"created_at"`
 	UpdatedAt string `json:"updated_at"`
-	Links *LlmGatewayConfigurationLinks `json:"_links,omitempty"`
+	Links *ListSslProtocols200ResponseLinks `json:"_links,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -435,9 +435,9 @@ func (o *Plan) SetUpdatedAt(v string) {
 }
 
 // GetLinks returns the Links field value if set, zero value otherwise.
-func (o *Plan) GetLinks() LlmGatewayConfigurationLinks {
+func (o *Plan) GetLinks() ListSslProtocols200ResponseLinks {
 	if o == nil || IsNil(o.Links) {
-		var ret LlmGatewayConfigurationLinks
+		var ret ListSslProtocols200ResponseLinks
 		return ret
 	}
 	return *o.Links
@@ -445,7 +445,7 @@ func (o *Plan) GetLinks() LlmGatewayConfigurationLinks {
 
 // GetLinksOk returns a tuple with the Links field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *Plan) GetLinksOk() (*LlmGatewayConfigurationLinks, bool) {
+func (o *Plan) GetLinksOk() (*ListSslProtocols200ResponseLinks, bool) {
 	if o == nil || IsNil(o.Links) {
 		return nil, false
 	}
@@ -461,8 +461,8 @@ func (o *Plan) HasLinks() bool {
 	return false
 }
 
-// SetLinks gets a reference to the given LlmGatewayConfigurationLinks and assigns it to the Links field.
-func (o *Plan) SetLinks(v LlmGatewayConfigurationLinks) {
+// SetLinks gets a reference to the given ListSslProtocols200ResponseLinks and assigns it to the Links field.
+func (o *Plan) SetLinks(v ListSslProtocols200ResponseLinks) {
 	o.Links = &v
 }
 

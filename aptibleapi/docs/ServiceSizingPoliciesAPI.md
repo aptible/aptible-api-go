@@ -4,6 +4,7 @@ All URIs are relative to *https://api.aptible.com*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
+[**BatchUpdateServiceSizingPolicies**](ServiceSizingPoliciesAPI.md#BatchUpdateServiceSizingPolicies) | **Put** /services/{service_id}/service_sizing_policies/batch | batch update service_sizing_policies
 [**CreateServiceSizingPolicy**](ServiceSizingPoliciesAPI.md#CreateServiceSizingPolicy) | **Post** /services/{service_id}/service_sizing_policies | create service_sizing_policy
 [**DeleteServiceSizingPolicy**](ServiceSizingPoliciesAPI.md#DeleteServiceSizingPolicy) | **Delete** /services/{service_id}/service_sizing_policy | delete service_sizing_policy
 [**GetServiceSizingPolicy**](ServiceSizingPoliciesAPI.md#GetServiceSizingPolicy) | **Get** /service_sizing_policies/{id} | show service_sizing_policy
@@ -11,6 +12,82 @@ Method | HTTP request | Description
 [**ListServiceSizingPoliciesForService**](ServiceSizingPoliciesAPI.md#ListServiceSizingPoliciesForService) | **Get** /services/{service_id}/service_sizing_policies | list service_sizing_policies
 [**UpdateServiceSizingPolicy**](ServiceSizingPoliciesAPI.md#UpdateServiceSizingPolicy) | **Put** /services/{service_id}/service_sizing_policies | update service_sizing_policy
 
+
+
+## BatchUpdateServiceSizingPolicies
+
+> BatchUpdateServiceSizingPolicies200Response BatchUpdateServiceSizingPolicies(ctx, serviceId).NoEmbed(noEmbed).Prefer(prefer).BatchUpdateServiceSizingPoliciesRequest(batchUpdateServiceSizingPoliciesRequest).Execute()
+
+batch update service_sizing_policies
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/aptible/aptible-api-go/aptibleapi"
+)
+
+func main() {
+	serviceId := int32(56) // int32 | service_id
+	noEmbed := true // bool | When true, omits embedded resources from the response. Also triggered when the Prefer: no_sensitive_extras=true header is present. (optional)
+	prefer := "prefer_example" // string | When set to no_sensitive_extras=true, omits sensitive fields and embedded resources from the response. (optional)
+	batchUpdateServiceSizingPoliciesRequest := *openapiclient.NewBatchUpdateServiceSizingPoliciesRequest(*openapiclient.NewBatchUpdateServiceSizingPoliciesRequestDefaultServicePolicy()) // BatchUpdateServiceSizingPoliciesRequest |  (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ServiceSizingPoliciesAPI.BatchUpdateServiceSizingPolicies(context.Background(), serviceId).NoEmbed(noEmbed).Prefer(prefer).BatchUpdateServiceSizingPoliciesRequest(batchUpdateServiceSizingPoliciesRequest).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ServiceSizingPoliciesAPI.BatchUpdateServiceSizingPolicies``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `BatchUpdateServiceSizingPolicies`: BatchUpdateServiceSizingPolicies200Response
+	fmt.Fprintf(os.Stdout, "Response from `ServiceSizingPoliciesAPI.BatchUpdateServiceSizingPolicies`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**serviceId** | **int32** | service_id | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiBatchUpdateServiceSizingPoliciesRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **noEmbed** | **bool** | When true, omits embedded resources from the response. Also triggered when the Prefer: no_sensitive_extras&#x3D;true header is present. | 
+ **prefer** | **string** | When set to no_sensitive_extras&#x3D;true, omits sensitive fields and embedded resources from the response. | 
+ **batchUpdateServiceSizingPoliciesRequest** | [**BatchUpdateServiceSizingPoliciesRequest**](BatchUpdateServiceSizingPoliciesRequest.md) |  | 
+
+### Return type
+
+[**BatchUpdateServiceSizingPolicies200Response**](BatchUpdateServiceSizingPolicies200Response.md)
+
+### Authorization
+
+[token](../README.md#token)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/hal+json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
 
 
 ## CreateServiceSizingPolicy
