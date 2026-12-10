@@ -518,6 +518,7 @@ Class | Method | HTTP request | Description
  - [OperationLinks](docs/OperationLinks.md)
  - [PatchAccountRequest](docs/PatchAccountRequest.md)
  - [PatchCertificateRequest](docs/PatchCertificateRequest.md)
+ - [PatchVhostRequest](docs/PatchVhostRequest.md)
  - [Permission](docs/Permission.md)
  - [PermissionLinks](docs/PermissionLinks.md)
  - [PersistentDisk](docs/PersistentDisk.md)

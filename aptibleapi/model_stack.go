@@ -30,9 +30,10 @@ type Stack struct {
 	Public bool `json:"public"`
 	CreatedAt string `json:"created_at"`
 	UpdatedAt string `json:"updated_at"`
-	SshHostDsaPublicKey string `json:"ssh_host_dsa_public_key"`
+	SshHostDsaPublicKey *string `json:"ssh_host_dsa_public_key,omitempty"`
 	SshHostRsaPublicKey string `json:"ssh_host_rsa_public_key"`
 	SshHostEcdsaPublicKey string `json:"ssh_host_ecdsa_public_key"`
+	SshHostMldsa44ed25519PublicKey NullableString `json:"ssh_host_mldsa44ed25519_public_key"`
 	SshPortalHost string `json:"ssh_portal_host"`
 	SshPortalPort int32 `json:"ssh_portal_port"`
 	OutboundIpAddresses []string `json:"outbound_ip_addresses"`
@@ -56,7 +57,7 @@ type _Stack Stack
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewStack(id int32, metaType string, name string, version string, region string, default_ NullableBool, public bool, createdAt string, updatedAt string, sshHostDsaPublicKey string, sshHostRsaPublicKey string, sshHostEcdsaPublicKey string, sshPortalHost string, sshPortalPort int32, outboundIpAddresses []string, memoryLimits bool, cpuLimits bool, intrusionDetection bool, exposeIntrusionDetectionReports bool, accountId NullableString, vpcId NullableString, internalDomain NullableString, defaultDomain NullableString, brickwallEnabled bool, vpcCidr NullableString) *Stack {
+func NewStack(id int32, metaType string, name string, version string, region string, default_ NullableBool, public bool, createdAt string, updatedAt string, sshHostRsaPublicKey string, sshHostEcdsaPublicKey string, sshHostMldsa44ed25519PublicKey NullableString, sshPortalHost string, sshPortalPort int32, outboundIpAddresses []string, memoryLimits bool, cpuLimits bool, intrusionDetection bool, exposeIntrusionDetectionReports bool, accountId NullableString, vpcId NullableString, internalDomain NullableString, defaultDomain NullableString, brickwallEnabled bool, vpcCidr NullableString) *Stack {
 	this := Stack{}
 	this.Id = id
 	this.MetaType = metaType
@@ -67,9 +68,9 @@ func NewStack(id int32, metaType string, name string, version string, region str
 	this.Public = public
 	this.CreatedAt = createdAt
 	this.UpdatedAt = updatedAt
-	this.SshHostDsaPublicKey = sshHostDsaPublicKey
 	this.SshHostRsaPublicKey = sshHostRsaPublicKey
 	this.SshHostEcdsaPublicKey = sshHostEcdsaPublicKey
+	this.SshHostMldsa44ed25519PublicKey = sshHostMldsa44ed25519PublicKey
 	this.SshPortalHost = sshPortalHost
 	this.SshPortalPort = sshPortalPort
 	this.OutboundIpAddresses = outboundIpAddresses
@@ -312,28 +313,36 @@ func (o *Stack) SetUpdatedAt(v string) {
 	o.UpdatedAt = v
 }
 
-// GetSshHostDsaPublicKey returns the SshHostDsaPublicKey field value
+// GetSshHostDsaPublicKey returns the SshHostDsaPublicKey field value if set, zero value otherwise.
 func (o *Stack) GetSshHostDsaPublicKey() string {
-	if o == nil {
+	if o == nil || IsNil(o.SshHostDsaPublicKey) {
 		var ret string
 		return ret
 	}
-
-	return o.SshHostDsaPublicKey
+	return *o.SshHostDsaPublicKey
 }
 
-// GetSshHostDsaPublicKeyOk returns a tuple with the SshHostDsaPublicKey field value
+// GetSshHostDsaPublicKeyOk returns a tuple with the SshHostDsaPublicKey field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *Stack) GetSshHostDsaPublicKeyOk() (*string, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.SshHostDsaPublicKey) {
 		return nil, false
 	}
-	return &o.SshHostDsaPublicKey, true
+	return o.SshHostDsaPublicKey, true
 }
 
-// SetSshHostDsaPublicKey sets field value
+// HasSshHostDsaPublicKey returns a boolean if a field has been set.
+func (o *Stack) HasSshHostDsaPublicKey() bool {
+	if o != nil && !IsNil(o.SshHostDsaPublicKey) {
+		return true
+	}
+
+	return false
+}
+
+// SetSshHostDsaPublicKey gets a reference to the given string and assigns it to the SshHostDsaPublicKey field.
 func (o *Stack) SetSshHostDsaPublicKey(v string) {
-	o.SshHostDsaPublicKey = v
+	o.SshHostDsaPublicKey = &v
 }
 
 // GetSshHostRsaPublicKey returns the SshHostRsaPublicKey field value
@@ -382,6 +391,32 @@ func (o *Stack) GetSshHostEcdsaPublicKeyOk() (*string, bool) {
 // SetSshHostEcdsaPublicKey sets field value
 func (o *Stack) SetSshHostEcdsaPublicKey(v string) {
 	o.SshHostEcdsaPublicKey = v
+}
+
+// GetSshHostMldsa44ed25519PublicKey returns the SshHostMldsa44ed25519PublicKey field value
+// If the value is explicit nil, the zero value for string will be returned
+func (o *Stack) GetSshHostMldsa44ed25519PublicKey() string {
+	if o == nil || o.SshHostMldsa44ed25519PublicKey.Get() == nil {
+		var ret string
+		return ret
+	}
+
+	return *o.SshHostMldsa44ed25519PublicKey.Get()
+}
+
+// GetSshHostMldsa44ed25519PublicKeyOk returns a tuple with the SshHostMldsa44ed25519PublicKey field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Stack) GetSshHostMldsa44ed25519PublicKeyOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.SshHostMldsa44ed25519PublicKey.Get(), o.SshHostMldsa44ed25519PublicKey.IsSet()
+}
+
+// SetSshHostMldsa44ed25519PublicKey sets field value
+func (o *Stack) SetSshHostMldsa44ed25519PublicKey(v string) {
+	o.SshHostMldsa44ed25519PublicKey.Set(&v)
 }
 
 // GetSshPortalHost returns the SshPortalHost field value
@@ -757,9 +792,12 @@ func (o Stack) ToMap() (map[string]interface{}, error) {
 	toSerialize["public"] = o.Public
 	toSerialize["created_at"] = o.CreatedAt
 	toSerialize["updated_at"] = o.UpdatedAt
-	toSerialize["ssh_host_dsa_public_key"] = o.SshHostDsaPublicKey
+	if !IsNil(o.SshHostDsaPublicKey) {
+		toSerialize["ssh_host_dsa_public_key"] = o.SshHostDsaPublicKey
+	}
 	toSerialize["ssh_host_rsa_public_key"] = o.SshHostRsaPublicKey
 	toSerialize["ssh_host_ecdsa_public_key"] = o.SshHostEcdsaPublicKey
+	toSerialize["ssh_host_mldsa44ed25519_public_key"] = o.SshHostMldsa44ed25519PublicKey.Get()
 	toSerialize["ssh_portal_host"] = o.SshPortalHost
 	toSerialize["ssh_portal_port"] = o.SshPortalPort
 	toSerialize["outbound_ip_addresses"] = o.OutboundIpAddresses
@@ -798,9 +836,9 @@ func (o *Stack) UnmarshalJSON(data []byte) (err error) {
 		"public",
 		"created_at",
 		"updated_at",
-		"ssh_host_dsa_public_key",
 		"ssh_host_rsa_public_key",
 		"ssh_host_ecdsa_public_key",
+		"ssh_host_mldsa44ed25519_public_key",
 		"ssh_portal_host",
 		"ssh_portal_port",
 		"outbound_ip_addresses",
@@ -855,6 +893,7 @@ func (o *Stack) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "ssh_host_dsa_public_key")
 		delete(additionalProperties, "ssh_host_rsa_public_key")
 		delete(additionalProperties, "ssh_host_ecdsa_public_key")
+		delete(additionalProperties, "ssh_host_mldsa44ed25519_public_key")
 		delete(additionalProperties, "ssh_portal_host")
 		delete(additionalProperties, "ssh_portal_port")
 		delete(additionalProperties, "outbound_ip_addresses")

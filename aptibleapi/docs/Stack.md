@@ -13,9 +13,10 @@ Name | Type | Description | Notes
 **Public** | **bool** |  | 
 **CreatedAt** | **string** |  | 
 **UpdatedAt** | **string** |  | 
-**SshHostDsaPublicKey** | **string** |  | 
+**SshHostDsaPublicKey** | Pointer to **string** |  | [optional] 
 **SshHostRsaPublicKey** | **string** |  | 
 **SshHostEcdsaPublicKey** | **string** |  | 
+**SshHostMldsa44ed25519PublicKey** | **NullableString** |  | 
 **SshPortalHost** | **string** |  | 
 **SshPortalPort** | **int32** |  | 
 **OutboundIpAddresses** | **[]string** |  | 
@@ -35,7 +36,7 @@ Name | Type | Description | Notes
 
 ### NewStack
 
-`func NewStack(id int32, metaType string, name string, version string, region string, default_ NullableBool, public bool, createdAt string, updatedAt string, sshHostDsaPublicKey string, sshHostRsaPublicKey string, sshHostEcdsaPublicKey string, sshPortalHost string, sshPortalPort int32, outboundIpAddresses []string, memoryLimits bool, cpuLimits bool, intrusionDetection bool, exposeIntrusionDetectionReports bool, accountId NullableString, vpcId NullableString, internalDomain NullableString, defaultDomain NullableString, brickwallEnabled bool, vpcCidr NullableString, ) *Stack`
+`func NewStack(id int32, metaType string, name string, version string, region string, default_ NullableBool, public bool, createdAt string, updatedAt string, sshHostRsaPublicKey string, sshHostEcdsaPublicKey string, sshHostMldsa44ed25519PublicKey NullableString, sshPortalHost string, sshPortalPort int32, outboundIpAddresses []string, memoryLimits bool, cpuLimits bool, intrusionDetection bool, exposeIntrusionDetectionReports bool, accountId NullableString, vpcId NullableString, internalDomain NullableString, defaultDomain NullableString, brickwallEnabled bool, vpcCidr NullableString, ) *Stack`
 
 NewStack instantiates a new Stack object
 This constructor will assign default values to properties that have it defined,
@@ -259,6 +260,11 @@ and a boolean to check if the value has been set.
 
 SetSshHostDsaPublicKey sets SshHostDsaPublicKey field to given value.
 
+### HasSshHostDsaPublicKey
+
+`func (o *Stack) HasSshHostDsaPublicKey() bool`
+
+HasSshHostDsaPublicKey returns a boolean if a field has been set.
 
 ### GetSshHostRsaPublicKey
 
@@ -300,6 +306,36 @@ and a boolean to check if the value has been set.
 SetSshHostEcdsaPublicKey sets SshHostEcdsaPublicKey field to given value.
 
 
+### GetSshHostMldsa44ed25519PublicKey
+
+`func (o *Stack) GetSshHostMldsa44ed25519PublicKey() string`
+
+GetSshHostMldsa44ed25519PublicKey returns the SshHostMldsa44ed25519PublicKey field if non-nil, zero value otherwise.
+
+### GetSshHostMldsa44ed25519PublicKeyOk
+
+`func (o *Stack) GetSshHostMldsa44ed25519PublicKeyOk() (*string, bool)`
+
+GetSshHostMldsa44ed25519PublicKeyOk returns a tuple with the SshHostMldsa44ed25519PublicKey field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSshHostMldsa44ed25519PublicKey
+
+`func (o *Stack) SetSshHostMldsa44ed25519PublicKey(v string)`
+
+SetSshHostMldsa44ed25519PublicKey sets SshHostMldsa44ed25519PublicKey field to given value.
+
+
+### SetSshHostMldsa44ed25519PublicKeyNil
+
+`func (o *Stack) SetSshHostMldsa44ed25519PublicKeyNil(b bool)`
+
+ SetSshHostMldsa44ed25519PublicKeyNil sets the value for SshHostMldsa44ed25519PublicKey to be an explicit nil
+
+### UnsetSshHostMldsa44ed25519PublicKey
+`func (o *Stack) UnsetSshHostMldsa44ed25519PublicKey()`
+
+UnsetSshHostMldsa44ed25519PublicKey ensures that no value is present for SshHostMldsa44ed25519PublicKey, not even an explicit nil
 ### GetSshPortalHost
 
 `func (o *Stack) GetSshPortalHost() string`

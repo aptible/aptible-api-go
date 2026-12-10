@@ -11923,7 +11923,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UpdateVhost_request'
+              $ref: '#/components/schemas/PatchVhost_request'
       responses:
         "200":
           description: successful
@@ -14354,6 +14354,9 @@ components:
           type: string
         ssh_host_ecdsa_public_key:
           type: string
+        ssh_host_mldsa44ed25519_public_key:
+          type: string
+          x-nullable: true
         ssh_portal_host:
           type: string
         ssh_portal_port:
@@ -14406,8 +14409,8 @@ components:
       - outbound_ip_addresses
       - public
       - region
-      - ssh_host_dsa_public_key
       - ssh_host_ecdsa_public_key
+      - ssh_host_mldsa44ed25519_public_key
       - ssh_host_rsa_public_key
       - ssh_portal_host
       - ssh_portal_port
@@ -14564,6 +14567,9 @@ components:
         load_balancing_algorithm_type:
           type: string
           x-nullable: true
+        aws_ssl_policy:
+          type: string
+          x-nullable: true
         _embedded:
           $ref: '#/components/schemas/vhost__embedded'
         _links:
@@ -14575,6 +14581,7 @@ components:
       - acme_dns_challenge_host
       - acme_status
       - application_load_balancer_arn
+      - aws_ssl_policy
       - container_exposed_ports
       - container_port
       - container_ports
@@ -17127,6 +17134,8 @@ components:
           type: boolean
         load_balancing_algorithm_type:
           type: string
+        aws_ssl_policy:
+          type: string
       required:
       - type
       type: object
@@ -17153,6 +17162,33 @@ components:
         shared:
           type: boolean
         load_balancing_algorithm_type:
+          type: string
+      type: object
+    PatchVhost_request:
+      properties:
+        user_domain:
+          type: string
+        certificate:
+          type: integer
+        platform:
+          type: string
+        container_port:
+          type: integer
+        container_ports:
+          items:
+            type: integer
+          type: array
+        ip_whitelist:
+          items:
+            type: string
+          type: array
+        shared_fingerprint:
+          type: string
+        shared:
+          type: boolean
+        load_balancing_algorithm_type:
+          type: string
+        aws_ssl_policy:
           type: string
       type: object
     ListVpcPeersForStack_200_response__embedded:
