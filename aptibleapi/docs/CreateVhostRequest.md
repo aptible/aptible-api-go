@@ -17,6 +17,7 @@ Name | Type | Description | Notes
 **ContainerExposedPorts** | Pointer to **[]int32** |  | [optional] 
 **Shared** | Pointer to **bool** |  | [optional] 
 **LoadBalancingAlgorithmType** | Pointer to **string** |  | [optional] 
+**AwsSslPolicy** | Pointer to **string** |  | [optional] 
 
 ## Methods
 
@@ -356,6 +357,31 @@ SetLoadBalancingAlgorithmType sets LoadBalancingAlgorithmType field to given val
 `func (o *CreateVhostRequest) HasLoadBalancingAlgorithmType() bool`
 
 HasLoadBalancingAlgorithmType returns a boolean if a field has been set.
+
+### GetAwsSslPolicy
+
+`func (o *CreateVhostRequest) GetAwsSslPolicy() string`
+
+GetAwsSslPolicy returns the AwsSslPolicy field if non-nil, zero value otherwise.
+
+### GetAwsSslPolicyOk
+
+`func (o *CreateVhostRequest) GetAwsSslPolicyOk() (*string, bool)`
+
+GetAwsSslPolicyOk returns a tuple with the AwsSslPolicy field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAwsSslPolicy
+
+`func (o *CreateVhostRequest) SetAwsSslPolicy(v string)`
+
+SetAwsSslPolicy sets AwsSslPolicy field to given value.
+
+### HasAwsSslPolicy
+
+`func (o *CreateVhostRequest) HasAwsSslPolicy() bool`
+
+HasAwsSslPolicy returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

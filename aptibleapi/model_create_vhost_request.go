@@ -34,6 +34,7 @@ type CreateVhostRequest struct {
 	ContainerExposedPorts []int32 `json:"container_exposed_ports,omitempty"`
 	Shared *bool `json:"shared,omitempty"`
 	LoadBalancingAlgorithmType *string `json:"load_balancing_algorithm_type,omitempty"`
+	AwsSslPolicy *string `json:"aws_ssl_policy,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -465,6 +466,38 @@ func (o *CreateVhostRequest) SetLoadBalancingAlgorithmType(v string) {
 	o.LoadBalancingAlgorithmType = &v
 }
 
+// GetAwsSslPolicy returns the AwsSslPolicy field value if set, zero value otherwise.
+func (o *CreateVhostRequest) GetAwsSslPolicy() string {
+	if o == nil || IsNil(o.AwsSslPolicy) {
+		var ret string
+		return ret
+	}
+	return *o.AwsSslPolicy
+}
+
+// GetAwsSslPolicyOk returns a tuple with the AwsSslPolicy field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateVhostRequest) GetAwsSslPolicyOk() (*string, bool) {
+	if o == nil || IsNil(o.AwsSslPolicy) {
+		return nil, false
+	}
+	return o.AwsSslPolicy, true
+}
+
+// HasAwsSslPolicy returns a boolean if a field has been set.
+func (o *CreateVhostRequest) HasAwsSslPolicy() bool {
+	if o != nil && !IsNil(o.AwsSslPolicy) {
+		return true
+	}
+
+	return false
+}
+
+// SetAwsSslPolicy gets a reference to the given string and assigns it to the AwsSslPolicy field.
+func (o *CreateVhostRequest) SetAwsSslPolicy(v string) {
+	o.AwsSslPolicy = &v
+}
+
 func (o CreateVhostRequest) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -511,6 +544,9 @@ func (o CreateVhostRequest) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.LoadBalancingAlgorithmType) {
 		toSerialize["load_balancing_algorithm_type"] = o.LoadBalancingAlgorithmType
+	}
+	if !IsNil(o.AwsSslPolicy) {
+		toSerialize["aws_ssl_policy"] = o.AwsSslPolicy
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -568,6 +604,7 @@ func (o *CreateVhostRequest) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "container_exposed_ports")
 		delete(additionalProperties, "shared")
 		delete(additionalProperties, "load_balancing_algorithm_type")
+		delete(additionalProperties, "aws_ssl_policy")
 		o.AdditionalProperties = additionalProperties
 	}
 
