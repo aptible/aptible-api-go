@@ -47,6 +47,7 @@ type Stack struct {
 	DefaultDomain NullableString `json:"default_domain"`
 	BrickwallEnabled bool `json:"brickwall_enabled"`
 	VpcCidr NullableString `json:"vpc_cidr"`
+	WafFeatureEnabled bool `json:"waf_feature_enabled"`
 	Links *StackLinks `json:"_links,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
@@ -57,7 +58,7 @@ type _Stack Stack
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewStack(id int32, metaType string, name string, version string, region string, default_ NullableBool, public bool, createdAt string, updatedAt string, sshHostRsaPublicKey string, sshHostEcdsaPublicKey string, sshHostMldsa44ed25519PublicKey NullableString, sshPortalHost string, sshPortalPort int32, outboundIpAddresses []string, memoryLimits bool, cpuLimits bool, intrusionDetection bool, exposeIntrusionDetectionReports bool, accountId NullableString, vpcId NullableString, internalDomain NullableString, defaultDomain NullableString, brickwallEnabled bool, vpcCidr NullableString) *Stack {
+func NewStack(id int32, metaType string, name string, version string, region string, default_ NullableBool, public bool, createdAt string, updatedAt string, sshHostRsaPublicKey string, sshHostEcdsaPublicKey string, sshHostMldsa44ed25519PublicKey NullableString, sshPortalHost string, sshPortalPort int32, outboundIpAddresses []string, memoryLimits bool, cpuLimits bool, intrusionDetection bool, exposeIntrusionDetectionReports bool, accountId NullableString, vpcId NullableString, internalDomain NullableString, defaultDomain NullableString, brickwallEnabled bool, vpcCidr NullableString, wafFeatureEnabled bool) *Stack {
 	this := Stack{}
 	this.Id = id
 	this.MetaType = metaType
@@ -84,6 +85,7 @@ func NewStack(id int32, metaType string, name string, version string, region str
 	this.DefaultDomain = defaultDomain
 	this.BrickwallEnabled = brickwallEnabled
 	this.VpcCidr = vpcCidr
+	this.WafFeatureEnabled = wafFeatureEnabled
 	return &this
 }
 
@@ -741,6 +743,30 @@ func (o *Stack) SetVpcCidr(v string) {
 	o.VpcCidr.Set(&v)
 }
 
+// GetWafFeatureEnabled returns the WafFeatureEnabled field value
+func (o *Stack) GetWafFeatureEnabled() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.WafFeatureEnabled
+}
+
+// GetWafFeatureEnabledOk returns a tuple with the WafFeatureEnabled field value
+// and a boolean to check if the value has been set.
+func (o *Stack) GetWafFeatureEnabledOk() (*bool, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.WafFeatureEnabled, true
+}
+
+// SetWafFeatureEnabled sets field value
+func (o *Stack) SetWafFeatureEnabled(v bool) {
+	o.WafFeatureEnabled = v
+}
+
 // GetLinks returns the Links field value if set, zero value otherwise.
 func (o *Stack) GetLinks() StackLinks {
 	if o == nil || IsNil(o.Links) {
@@ -811,6 +837,7 @@ func (o Stack) ToMap() (map[string]interface{}, error) {
 	toSerialize["default_domain"] = o.DefaultDomain.Get()
 	toSerialize["brickwall_enabled"] = o.BrickwallEnabled
 	toSerialize["vpc_cidr"] = o.VpcCidr.Get()
+	toSerialize["waf_feature_enabled"] = o.WafFeatureEnabled
 	if !IsNil(o.Links) {
 		toSerialize["_links"] = o.Links
 	}
@@ -852,6 +879,7 @@ func (o *Stack) UnmarshalJSON(data []byte) (err error) {
 		"default_domain",
 		"brickwall_enabled",
 		"vpc_cidr",
+		"waf_feature_enabled",
 	}
 
 	allProperties := make(map[string]interface{})
@@ -907,6 +935,7 @@ func (o *Stack) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "default_domain")
 		delete(additionalProperties, "brickwall_enabled")
 		delete(additionalProperties, "vpc_cidr")
+		delete(additionalProperties, "waf_feature_enabled")
 		delete(additionalProperties, "_links")
 		o.AdditionalProperties = additionalProperties
 	}

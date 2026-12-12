@@ -30,13 +30,14 @@ Name | Type | Description | Notes
 **DefaultDomain** | **NullableString** |  | 
 **BrickwallEnabled** | **bool** |  | 
 **VpcCidr** | **NullableString** |  | 
+**WafFeatureEnabled** | **bool** |  | 
 **Links** | Pointer to [**StackLinks**](StackLinks.md) |  | [optional] 
 
 ## Methods
 
 ### NewStack
 
-`func NewStack(id int32, metaType string, name string, version string, region string, default_ NullableBool, public bool, createdAt string, updatedAt string, sshHostRsaPublicKey string, sshHostEcdsaPublicKey string, sshHostMldsa44ed25519PublicKey NullableString, sshPortalHost string, sshPortalPort int32, outboundIpAddresses []string, memoryLimits bool, cpuLimits bool, intrusionDetection bool, exposeIntrusionDetectionReports bool, accountId NullableString, vpcId NullableString, internalDomain NullableString, defaultDomain NullableString, brickwallEnabled bool, vpcCidr NullableString, ) *Stack`
+`func NewStack(id int32, metaType string, name string, version string, region string, default_ NullableBool, public bool, createdAt string, updatedAt string, sshHostRsaPublicKey string, sshHostEcdsaPublicKey string, sshHostMldsa44ed25519PublicKey NullableString, sshPortalHost string, sshPortalPort int32, outboundIpAddresses []string, memoryLimits bool, cpuLimits bool, intrusionDetection bool, exposeIntrusionDetectionReports bool, accountId NullableString, vpcId NullableString, internalDomain NullableString, defaultDomain NullableString, brickwallEnabled bool, vpcCidr NullableString, wafFeatureEnabled bool, ) *Stack`
 
 NewStack instantiates a new Stack object
 This constructor will assign default values to properties that have it defined,
@@ -646,6 +647,26 @@ SetVpcCidr sets VpcCidr field to given value.
 `func (o *Stack) UnsetVpcCidr()`
 
 UnsetVpcCidr ensures that no value is present for VpcCidr, not even an explicit nil
+### GetWafFeatureEnabled
+
+`func (o *Stack) GetWafFeatureEnabled() bool`
+
+GetWafFeatureEnabled returns the WafFeatureEnabled field if non-nil, zero value otherwise.
+
+### GetWafFeatureEnabledOk
+
+`func (o *Stack) GetWafFeatureEnabledOk() (*bool, bool)`
+
+GetWafFeatureEnabledOk returns a tuple with the WafFeatureEnabled field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetWafFeatureEnabled
+
+`func (o *Stack) SetWafFeatureEnabled(v bool)`
+
+SetWafFeatureEnabled sets WafFeatureEnabled field to given value.
+
+
 ### GetLinks
 
 `func (o *Stack) GetLinks() StackLinks`

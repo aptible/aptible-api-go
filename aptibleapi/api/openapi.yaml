@@ -14390,6 +14390,8 @@ components:
         vpc_cidr:
           type: string
           x-nullable: true
+        waf_feature_enabled:
+          type: boolean
         _links:
           $ref: '#/components/schemas/stack__links'
       required:
@@ -14418,6 +14420,7 @@ components:
       - version
       - vpc_cidr
       - vpc_id
+      - waf_feature_enabled
     waf_config:
       properties:
         id:
