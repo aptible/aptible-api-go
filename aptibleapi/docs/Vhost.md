@@ -40,6 +40,7 @@ Name | Type | Description | Notes
 **Shared** | **NullableBool** |  | 
 **SharedFingerprint** | **NullableString** |  | 
 **LoadBalancingAlgorithmType** | **NullableString** |  | 
+**AwsSslPolicy** | **NullableString** |  | 
 **Embedded** | Pointer to [**VhostEmbedded**](VhostEmbedded.md) |  | [optional] 
 **Links** | Pointer to [**VhostLinks**](VhostLinks.md) |  | [optional] 
 
@@ -47,7 +48,7 @@ Name | Type | Description | Notes
 
 ### NewVhost
 
-`func NewVhost(id int32, metaType string, virtualDomain string, type_ string, elasticLoadBalancerName NullableString, applicationLoadBalancerArn NullableString, networkLoadBalancerArn NullableString, securityGroupId NullableString, securityGroupIds []string, externalHost NullableString, externalHttpPort NullableInt32, externalHttpsPort NullableInt32, internalHost NullableString, internalHttpPort NullableInt32, internalHttpsPort NullableInt32, internalHealthPort NullableInt32, dockerName NullableString, createdAt string, updatedAt string, status string, platform string, default_ bool, internal bool, containerExposedPorts []int32, hostMappedPorts []int32, ipWhitelist []string, userDomain NullableString, acme bool, acmeStatus NullableString, acmeDnsChallengeHost NullableString, containerPort NullableInt32, containerPorts []int32, acmeConfiguration NullableVhostAcmeConfiguration, shared NullableBool, sharedFingerprint NullableString, loadBalancingAlgorithmType NullableString, ) *Vhost`
+`func NewVhost(id int32, metaType string, virtualDomain string, type_ string, elasticLoadBalancerName NullableString, applicationLoadBalancerArn NullableString, networkLoadBalancerArn NullableString, securityGroupId NullableString, securityGroupIds []string, externalHost NullableString, externalHttpPort NullableInt32, externalHttpsPort NullableInt32, internalHost NullableString, internalHttpPort NullableInt32, internalHttpsPort NullableInt32, internalHealthPort NullableInt32, dockerName NullableString, createdAt string, updatedAt string, status string, platform string, default_ bool, internal bool, containerExposedPorts []int32, hostMappedPorts []int32, ipWhitelist []string, userDomain NullableString, acme bool, acmeStatus NullableString, acmeDnsChallengeHost NullableString, containerPort NullableInt32, containerPorts []int32, acmeConfiguration NullableVhostAcmeConfiguration, shared NullableBool, sharedFingerprint NullableString, loadBalancingAlgorithmType NullableString, awsSslPolicy NullableString, ) *Vhost`
 
 NewVhost instantiates a new Vhost object
 This constructor will assign default values to properties that have it defined,
@@ -1002,6 +1003,36 @@ SetLoadBalancingAlgorithmType sets LoadBalancingAlgorithmType field to given val
 `func (o *Vhost) UnsetLoadBalancingAlgorithmType()`
 
 UnsetLoadBalancingAlgorithmType ensures that no value is present for LoadBalancingAlgorithmType, not even an explicit nil
+### GetAwsSslPolicy
+
+`func (o *Vhost) GetAwsSslPolicy() string`
+
+GetAwsSslPolicy returns the AwsSslPolicy field if non-nil, zero value otherwise.
+
+### GetAwsSslPolicyOk
+
+`func (o *Vhost) GetAwsSslPolicyOk() (*string, bool)`
+
+GetAwsSslPolicyOk returns a tuple with the AwsSslPolicy field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAwsSslPolicy
+
+`func (o *Vhost) SetAwsSslPolicy(v string)`
+
+SetAwsSslPolicy sets AwsSslPolicy field to given value.
+
+
+### SetAwsSslPolicyNil
+
+`func (o *Vhost) SetAwsSslPolicyNil(b bool)`
+
+ SetAwsSslPolicyNil sets the value for AwsSslPolicy to be an explicit nil
+
+### UnsetAwsSslPolicy
+`func (o *Vhost) UnsetAwsSslPolicy()`
+
+UnsetAwsSslPolicy ensures that no value is present for AwsSslPolicy, not even an explicit nil
 ### GetEmbedded
 
 `func (o *Vhost) GetEmbedded() VhostEmbedded`

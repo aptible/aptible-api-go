@@ -292,6 +292,7 @@ docs/OperationLinks.md
 docs/OperationsAPI.md
 docs/PatchAccountRequest.md
 docs/PatchCertificateRequest.md
+docs/PatchVhostRequest.md
 docs/Permission.md
 docs/PermissionLinks.md
 docs/PermissionsAPI.md
@@ -572,6 +573,7 @@ model_operation.go
 model_operation__links.go
 model_patch_account_request.go
 model_patch_certificate_request.go
+model_patch_vhost_request.go
 model_permission.go
 model_permission__links.go
 model_persistent_disk.go

@@ -1102,7 +1102,7 @@ type ApiPatchVhostRequest struct {
 	id int32
 	noEmbed *bool
 	prefer *string
-	updateVhostRequest *UpdateVhostRequest
+	patchVhostRequest *PatchVhostRequest
 }
 
 // When true, omits embedded resources from the response. Also triggered when the Prefer: no_sensitive_extras&#x3D;true header is present.
@@ -1117,8 +1117,8 @@ func (r ApiPatchVhostRequest) Prefer(prefer string) ApiPatchVhostRequest {
 	return r
 }
 
-func (r ApiPatchVhostRequest) UpdateVhostRequest(updateVhostRequest UpdateVhostRequest) ApiPatchVhostRequest {
-	r.updateVhostRequest = &updateVhostRequest
+func (r ApiPatchVhostRequest) PatchVhostRequest(patchVhostRequest PatchVhostRequest) ApiPatchVhostRequest {
+	r.patchVhostRequest = &patchVhostRequest
 	return r
 }
 
@@ -1187,7 +1187,7 @@ func (a *VhostsAPIService) PatchVhostExecute(r ApiPatchVhostRequest) (*http.Resp
 		parameterAddToHeaderOrQuery(localVarHeaderParams, "Prefer", r.prefer, "simple", "")
 	}
 	// body params
-	localVarPostBody = r.updateVhostRequest
+	localVarPostBody = r.patchVhostRequest
 	if r.ctx != nil {
 		// API Key Authentication
 		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {

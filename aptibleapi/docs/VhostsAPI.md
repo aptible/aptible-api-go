@@ -548,7 +548,7 @@ Name | Type | Description  | Notes
 
 ## PatchVhost
 
-> PatchVhost(ctx, id).NoEmbed(noEmbed).Prefer(prefer).UpdateVhostRequest(updateVhostRequest).Execute()
+> PatchVhost(ctx, id).NoEmbed(noEmbed).Prefer(prefer).PatchVhostRequest(patchVhostRequest).Execute()
 
 update vhost
 
@@ -570,11 +570,11 @@ func main() {
 	id := int32(56) // int32 | id
 	noEmbed := true // bool | When true, omits embedded resources from the response. Also triggered when the Prefer: no_sensitive_extras=true header is present. (optional)
 	prefer := "prefer_example" // string | When set to no_sensitive_extras=true, omits sensitive fields and embedded resources from the response. (optional)
-	updateVhostRequest := *openapiclient.NewUpdateVhostRequest() // UpdateVhostRequest |  (optional)
+	patchVhostRequest := *openapiclient.NewPatchVhostRequest() // PatchVhostRequest |  (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	r, err := apiClient.VhostsAPI.PatchVhost(context.Background(), id).NoEmbed(noEmbed).Prefer(prefer).UpdateVhostRequest(updateVhostRequest).Execute()
+	r, err := apiClient.VhostsAPI.PatchVhost(context.Background(), id).NoEmbed(noEmbed).Prefer(prefer).PatchVhostRequest(patchVhostRequest).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `VhostsAPI.PatchVhost``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -600,7 +600,7 @@ Name | Type | Description  | Notes
 
  **noEmbed** | **bool** | When true, omits embedded resources from the response. Also triggered when the Prefer: no_sensitive_extras&#x3D;true header is present. | 
  **prefer** | **string** | When set to no_sensitive_extras&#x3D;true, omits sensitive fields and embedded resources from the response. | 
- **updateVhostRequest** | [**UpdateVhostRequest**](UpdateVhostRequest.md) |  | 
+ **patchVhostRequest** | [**PatchVhostRequest**](PatchVhostRequest.md) |  | 
 
 ### Return type
 
